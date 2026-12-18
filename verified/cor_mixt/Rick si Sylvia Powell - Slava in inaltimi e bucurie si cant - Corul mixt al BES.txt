@@ -1,5 +1,5 @@
 [title]
-Slavă în înălțimi, e bucurie și cânt {alternative: {*}, composer: {Rick și Sylvia Powell}, writer: {Rick și Sylvia Powell; Marian Fedur, traducerea și adaptarea}, arranger: {adaptare după Fred Bock de Jay Rouse și Camp Kirkland}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {*}, contentHash: {*}}
+Slavă în înălțimi, e bucurie și cânt {alternative: {*}, composer: {Rick și Sylvia Powell}, writer: {Rick și Sylvia Powell; Marian Fedur, traducerea și adaptarea}, arranger: {adaptare după Fred Bock de Jay Rouse și Camp Kirkland}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {o3uYH7iEjZN9j7UgGYaydu}, contentHash: {88072e}}
 
 [sequence]
 v1,c,v2,c,v3,c

@@ -1,5 +1,5 @@
 [title]
-Să spunem lumii că Isus S-a născut {alternative: {*}, composer: {Răzvan Nemeș}, writer: {Răzvan Nemeș}, arranger: {Onișor Rodilă}, interpreter: {Biserica Speranța Cluj}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {*}, contentHash: {*}}
+Să spunem lumii că Isus S-a născut {alternative: {*}, composer: {Răzvan Nemeș}, writer: {Răzvan Nemeș}, arranger: {Onișor Rodilă}, interpreter: {Biserica Speranța Cluj}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {rBSSfqUfm1SEZ3ZgHo9ZU6}, contentHash: {32f9f2}}
 
 [sequence]
 v1,c,v2,c2,e

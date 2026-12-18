@@ -1,5 +1,5 @@
 [title]
-Pruncul salvator {alternative: {*}, composer: {Suzanne Jennings, Guy Penrod și Michael Sykes}, writer: {Claudiu Lulciuc, traducerea și adaptarea}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {*}, contentHash: {*}}
+Pruncul salvator {alternative: {*}, composer: {Suzanne Jennings, Guy Penrod și Michael Sykes}, writer: {Claudiu Lulciuc, traducerea și adaptarea}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {uZTigwQPViGEDTQ1uYFF5Y}, contentHash: {9ed6e1}}
 
 [sequence]
 v1.1,v1.2,c1.1,c1.2,v2.1,v2.2,c2.1,c2.2,v3.1,v3.2,v3.3,e
