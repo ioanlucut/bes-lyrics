@@ -54,6 +54,10 @@ describe('song library', () => {
 
   it.each([
     [
+      'an unset ID',
+      '[title]\nTitlu {id: {*}}\n\n[sequence]\nv1\n\n[v1]\nText\n',
+    ],
+    [
       'extra blank lines',
       '[title]\nTitlu {id: {abc}}\n\n\n[sequence]\nv1\n\n[v1]\nText\n\n\n',
     ],
