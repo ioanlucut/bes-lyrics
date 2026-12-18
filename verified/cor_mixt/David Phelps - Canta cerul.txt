@@ -1,0 +1,29 @@
+[title]
+Cântă cerul {alternative: {*}, composer: {David Phelps}, writer: {David Phelps; Andrei Fedur, traducerea și adaptarea}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {*}, contentHash: {*}}
+
+[sequence]
+v1,c,v2,c,b,c,e
+
+[v1]
+O noapte rece ca și altele,
+Cu toții dorm – ne spun și stelele.
+În Betleemul din Iudeea se naște azi Isus,
+Pe pământ coboară Domnul, Mesia, Cel promis.
+
+[c]
+Cântă cerul, cânt și eu: slavă, slavă Regelui născut,
+Cântă cerul, cânt și eu Regelui născut, Isus.
+Regelui născut, Isus.
+
+[v2]
+„Să nu vă temeți!” îngerul le-a zis
+Păstorilor ce turma au păzit.
+În locuri preaînalte dați slavă Domnului
+Și pacea să domnească între cei plăcuți Lui!
+
+[b]
+/: Spuneți toți: aleluia! Slavă dați lui Mesia,
+Noului-născut Isus, Regelui venit de sus! :/
+
+[e]
+Să-I cântăm Regelui!
