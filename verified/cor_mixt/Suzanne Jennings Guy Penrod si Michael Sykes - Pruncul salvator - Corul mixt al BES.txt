@@ -1,0 +1,73 @@
+[title]
+Pruncul salvator {alternative: {*}, composer: {Suzanne Jennings, Guy Penrod și Michael Sykes}, writer: {Claudiu Lulciuc, traducerea și adaptarea}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {uZTigwQPViGEDTQ1uYFF5Y}, contentHash: {9ed6e1}}
+
+[sequence]
+v1.1,v1.2,c1.1,c1.2,v2.1,v2.2,c2.1,c2.2,v3.1,v3.2,v3.3,e
+
+[v1.1]
+Te-așteptăm să vii, Isuse,
+În luminile iubirii s-apari.
+Vino pe pământul nostru
+Ce de veacuri zace-n beznă și-n păcat!
+
+[v1.2]
+Fii a mea lumină sfântă
+Ce răsari în calea mea ca o stea, călăuza mea!
+Sfinte Prunc venit din ceruri,
+Lumea Ta și-un nou destin acum aș vrea!
+
+[c1.1]
+Tot trecutul tău îl șterge Pruncul sfânt
+Ce-n ieslea lumii a venit umil.
+Orice vis și-orice nădejde
+Le aduc ca dar ‘naintea Celui sfânt.
+
+[c1.2]
+Zorii slavei mă așteaptă
+În cetatea de lumină când voi fi;
+Ce-a promis El împlinește;
+În curând, pentru veci, cu El voi fi!
+
+[v2.1]
+Rob căzut am fost în luptă,
+Căutând un colț de rai pe-acest pământ,
+Dar, în schimb, păcatul lumii m-a legat,
+Pe veci în neguri m-a închis.
+
+[v2.2]
+Scumpe Isus, Rege-al slavei,
+Pentru mine ai venit și m-ai salvat,
+M-ai salvat, din adâncuri în lumină m-ai adus.
+Înaintea Ta mă-nchin.
+
+[c2.1]
+Tot trecutul tău îl șterge Pruncul sfânt
+Ce-n ieslea lumii a venit umil.
+Orice vis și-orice nădejde
+Le aduc ca dar ‘naintea Celui sfânt.
+
+[c2.2]
+Zorii slavei mă așteaptă
+În cetatea de lumină când voi fi;
+/: Ce-a promis El împlinește;
+În curând, pentru veci, cu El voi fi! :/
+
+[v3.1]
+Ce-a promis El împlinește în curând.
+Aleluia, în curând,
+Pentru veci, cu El voi fi!
+
+[v3.2]
+Pentru vecii Îl vom slăvi,
+cântând: glorie, aleluia,
+Dumnezeu și Om deplin,
+Emanuel și Miel divin,
+
+[v3.3]
+Isus, Isus, Isus, Isus,
+Regele păcii, Mesia promis,
+Isus, Isus, Isus, Isus.
+
+[e]
+Rege divin, al slavei Domn,
+Fiul promis, Mesia, S-a născut.

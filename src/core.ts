@@ -16,7 +16,7 @@ import {
 } from 'lodash-es';
 import assert from 'node:assert';
 import path from 'path';
-import short from 'short-uuid';
+import { generate } from 'short-uuid';
 import {
   COLON,
   COMMA,
@@ -122,7 +122,7 @@ export const getSongInSectionTuples = (songText: string) =>
     .filter(Boolean)
     .map(trim);
 
-export const getUniqueId = () => short.generate();
+export const getUniqueId = generate;
 
 export const createSongMock = (
   desiredSections: string[],
