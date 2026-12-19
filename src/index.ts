@@ -5,6 +5,7 @@ export * as contentReplacerReprocessor from './contentReplacerReprocessor.js';
 export * as contentStructureReprocessor from './contentStructureReprocessor.js';
 export * from './contentStructureValidator.js';
 export * from './core.js';
+export * from './groupVersionDefaults.js';
 export * from './leadsheetSyncValidator.js';
 export * as lyricsFileNameReprocessor from './lyricsFileNameReprocessor.js';
 export * from './songDirs.js';

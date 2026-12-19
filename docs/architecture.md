@@ -40,16 +40,17 @@ hashes.
 
 `npm run build:ci` runs on every pull request, and a failure blocks the merge.
 
-| Step                     | Script                     | Rejects                                                                                                                                                                                                                                                                                                         |
-| ------------------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lint                     | `lint`                     | ESLint warnings or errors in the TypeScript tooling                                                                                                                                                                                                                                                             |
-| Types                    | `typecheck`                | TypeScript errors anywhere in the tooling, which the scripts' runner, `tsx`, would otherwise skip because it only transpiles                                                                                                                                                                                    |
-| Formatting               | `lint:format`              | `README.md`, `docs/` or TypeScript not formatted by Prettier, which `npm run format` fixes                                                                                                                                                                                                                      |
-| Tests                    | `test:ci`                  | Parser, printer, validator and converter regressions; a song in the library that formats differently on a second pass, or a lead sheet whose TeX leaves an environment open; coverage of `src/` below its floor; docs whose links, example song, allowed characters or section markers no longer match the code |
-| File types               | `verify:file-extensions`   | Anything other than `.txt` in `verified/`                                                                                                                                                                                                                                                                       |
-| Unique IDs               | `verify:uniqueness-of-ids` | A song without an `id`, or two songs with the same one                                                                                                                                                                                                                                                          |
-| Lead sheets              | `verify:leadsheets`        | Chords in `verified/`; invalid chords; a lead sheet without chords, with an unknown or duplicate `id`, or whose metadata, sequence, section order or chord-free lyrics differ from its song                                                                                                                     |
-| Characters and structure | `verify`                   | Characters outside the [allowed set](song-format.md#allowed-characters) in a file name or song, and every [format](song-format.md) rule: missing title or sequence, unknown markers, sections missing from the sequence or vice versa, non-consecutive numbering                                                |
+| Step                     | Script                           | Rejects                                                                                                                                                                                                                                                                                                         |
+| ------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lint                     | `lint`                           | ESLint warnings or errors in the TypeScript tooling                                                                                                                                                                                                                                                             |
+| Types                    | `typecheck`                      | TypeScript errors anywhere in the tooling, which the scripts' runner, `tsx`, would otherwise skip because it only transpiles                                                                                                                                                                                    |
+| Formatting               | `lint:format`                    | `README.md`, `docs/` or TypeScript not formatted by Prettier, which `npm run format` fixes                                                                                                                                                                                                                      |
+| Tests                    | `test:ci`                        | Parser, printer, validator and converter regressions; a song in the library that formats differently on a second pass, or a lead sheet whose TeX leaves an environment open; coverage of `src/` below its floor; docs whose links, example song, allowed characters or section markers no longer match the code |
+| File types               | `verify:file-extensions`         | Anything other than `.txt` in `verified/`                                                                                                                                                                                                                                                                       |
+| Unique IDs               | `verify:uniqueness-of-ids`       | A song without an `id`, or two songs with the same one                                                                                                                                                                                                                                                          |
+| Unique file names        | `verify:uniqueness-of-filenames` | Two songs in `verified/` (even in different subfolders) whose file names match after Unicode `NFC` normalization and case folding, because ProPresenter flattens all subfolders into one library                                                                                                                |
+| Lead sheets              | `verify:leadsheets`              | Chords in `verified/`; invalid chords; a lead sheet without chords, with an unknown or duplicate `id`, or whose metadata, sequence, section order or chord-free lyrics differ from its song                                                                                                                     |
+| Characters and structure | `verify`                         | Characters outside the [allowed set](song-format.md#allowed-characters) in a file name or song, and every [format](song-format.md) rule: missing title or sequence, unknown markers, sections missing from the sequence or vice versa, non-consecutive numbering                                                |
 
 These checks cover `verified/` and `leadsheets/`. `candidates/` is not checked
 on CI.
@@ -67,18 +68,23 @@ When `Build` passes, the `AutoUpdateMeta` job runs `npm run meta:ci` on the pull
 request branch and commits any changes as
 `[Bot] I have added all of the meta information…`:
 
-1. `reprocess:filename` renames each file after its metadata (see
-   [Song format](song-format.md#title-and-metadata)). If a new name belongs to
-   another song, or two songs would get the same name, it renames nothing and
-   fails, naming the songs whose metadata must differ.
-2. `reprocess:content` normalizes text and reprints each song, which assigns
-   missing IDs: `ş`/`ţ` → `ș`/`ț`, `"` → `”`, `'` → `’`, `…` → `...`, double
-   spaces, `nici o` → `nicio`, `Cristos` → `Hristos`, capitalized divine names
+1. `reprocess:content` normalizes text, fills the default group `version` when
+   left unset (`*`) in group folders (`cor_mixt`, `cor_barbatesc`, `fanfara`,
+   `grupe_scoala_duminicala`), and reprints each song, which assigns missing
+   IDs: `ş`/`ţ` → `ș`/`ț`, `"` → `”`, `'` → `’`, `…` → `...`, double spaces,
+   `nici o` → `nicio`, `Cristos` → `Hristos`, capitalized divine names
    (`Domnul`, `Isus`, `Mesia`, …), and Windows line endings.
-3. `verify` checks characters and structure again.
-4. `format` reprints every song and lead sheet through the Prettier plugin,
+2. `reprocess:filename` renames each file after its metadata (see
+   [Song format](song-format.md#title-and-metadata)). If a new name belongs to
+   another song in any subfolder, or two songs would get the same normalized
+   file name, it renames nothing and fails, naming the songs whose metadata must
+   differ.
+3. `verify:uniqueness-of-filenames` confirms no duplicate basenames remain
+   across `verified/`.
+4. `verify` checks characters and structure again.
+5. `format` reprints every song and lead sheet through the Prettier plugin,
    refreshing content hashes.
-5. `verify:leadsheets` confirms the lead sheets still match their songs.
+6. `verify:leadsheets` confirms the lead sheets still match their songs.
 
 If the bot commits anything, it runs the whole `npm run build:ci` on that commit
 before pushing it, because its push does not start the required checks. GitHub

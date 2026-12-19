@@ -1,5 +1,5 @@
 [title]
-Îngenunchiat în fața crucii stau {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {*}, genre: {*}, rcId: {*}, id: {tKYXyFXPo2xBtdva8D2L7r}, contentHash: {33405b}}
+Îngenunchiat în fața crucii stau {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {ii}, genre: {*}, rcId: {*}, id: {tKYXyFXPo2xBtdva8D2L7r}, contentHash: {33405b}}
 
 [sequence]
 v1,v2,c1.1,c1.2,c1.1,c1.2

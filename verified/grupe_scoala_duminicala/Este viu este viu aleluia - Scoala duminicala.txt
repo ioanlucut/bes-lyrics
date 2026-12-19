@@ -1,5 +1,5 @@
 [title]
-Este viu, este viu, aleluia {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {*}, genre: {*}, rcId: {*}, id: {pkBTtEaBE4jUUuSrt48yZD}, contentHash: {0733eb}}
+Este viu, este viu, aleluia {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {Școala duminicală}, genre: {*}, rcId: {*}, id: {pkBTtEaBE4jUUuSrt48yZD}, contentHash: {0733eb}}
 
 [sequence]
 v1,c,v2,c
