@@ -1,5 +1,5 @@
 [title]
-Veniți copii de pe-ntreg pământul {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {*}, genre: {*}, rcId: {*}, id: {oXVHdCm7LvgP8CADABDBhH}, contentHash: {70c85b}}
+Veniți copii de pe-ntreg pământul {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {Școala duminicală}, genre: {*}, rcId: {*}, id: {oXVHdCm7LvgP8CADABDBhH}, contentHash: {70c85b}}
 
 [sequence]
 v1,v2,v3,v1

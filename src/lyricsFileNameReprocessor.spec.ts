@@ -1,6 +1,7 @@
 import { ALLOWED_CHARS, EMPTY_STRING, UNSET_META } from './constants.js';
 import {
   deriveFromTitle,
+  findDuplicateBasenames,
   planFileRenames,
 } from './lyricsFileNameReprocessor.js';
 
@@ -288,5 +289,100 @@ describe('planFileRenames', () => {
       renames: [chain[1]],
       conflicts: [chain[0]],
     });
+  });
+
+  it('refuses a rename that collides with an existing basename in another subfolder', () => {
+    const crossFolderCollision = {
+      from: 'verified/grupe_scoala_duminicala/Old.txt',
+      to: 'verified/grupe_scoala_duminicala/Shared.txt',
+    };
+
+    expect(
+      planFileRenames([
+        crossFolderCollision,
+        {
+          from: 'verified/trupe_lauda_si_inchinare/Shared.txt',
+          to: 'verified/trupe_lauda_si_inchinare/Shared.txt',
+        },
+      ]),
+    ).toEqual({
+      renames: [],
+      conflicts: [crossFolderCollision],
+    });
+  });
+
+  it('refuses two renames in different subfolders targeting the same normalized basename', () => {
+    const renames = [
+      {
+        from: 'verified/a/One.txt',
+        to: 'verified/a/C\u00e2ntec.txt',
+      },
+      {
+        from: 'verified/b/Two.txt',
+        to: 'verified/b/ca\u0302ntec.txt',
+      },
+    ];
+
+    expect(planFileRenames(renames)).toEqual({
+      renames: [],
+      conflicts: renames,
+    });
+  });
+
+  it('allows renaming one of two currently colliding files away to a unique basename', () => {
+    const disambiguate = {
+      from: 'verified/grupe_scoala_duminicala/Shared.txt',
+      to: 'verified/grupe_scoala_duminicala/Shared - Scoala duminicala.txt',
+    };
+
+    expect(
+      planFileRenames([
+        disambiguate,
+        {
+          from: 'verified/trupe_lauda_si_inchinare/Shared.txt',
+          to: 'verified/trupe_lauda_si_inchinare/Shared.txt',
+        },
+      ]),
+    ).toEqual({
+      renames: [disambiguate],
+      conflicts: [],
+    });
+  });
+});
+
+describe('findDuplicateBasenames', () => {
+  it('returns an empty list when all basenames are unique across subfolders', () => {
+    expect(
+      findDuplicateBasenames([
+        'verified/all/Song A.txt',
+        'verified/cor_mixt/Song A - Corul mixt al BES.txt',
+      ]),
+    ).toEqual([]);
+  });
+
+  it('detects duplicate basenames across different subfolders, case differences, and Unicode NFD/NFC', () => {
+    expect(
+      findDuplicateBasenames([
+        'verified/grupe_scoala_duminicala/Ce ma spala.txt',
+        'verified/trupe_lauda_si_inchinare/ce ma spala.txt',
+        'verified/all/C\u00e2ntec.txt',
+        'verified/cor_mixt/Ca\u0302ntec.txt',
+      ]),
+    ).toEqual([
+      {
+        normalizedFileName: 'c\u00e2ntec.txt',
+        filePaths: [
+          'verified/all/C\u00e2ntec.txt',
+          'verified/cor_mixt/Ca\u0302ntec.txt',
+        ],
+      },
+      {
+        normalizedFileName: 'ce ma spala.txt',
+        filePaths: [
+          'verified/grupe_scoala_duminicala/Ce ma spala.txt',
+          'verified/trupe_lauda_si_inchinare/ce ma spala.txt',
+        ],
+      },
+    ]);
   });
 });

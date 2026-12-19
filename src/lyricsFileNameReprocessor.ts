@@ -1,4 +1,5 @@
 import { find, isEmpty, isEqual, negate, trim, uniq } from 'lodash-es';
+import path from 'path';
 import {
   EMPTY_STRING,
   NAME_SEPARATOR,
@@ -78,28 +79,73 @@ export type RenamePlan = {
   conflicts: FileRename[];
 };
 
-// macOS and Windows file systems ignore case, so two names that differ only
-// in case are the same file.
-const toFileKey = (filePath: string) => filePath.toLowerCase();
+export type DuplicateBasenameGroup = {
+  normalizedFileName: string;
+  filePaths: string[];
+};
+
+// ProPresenter flattens all verified subfolders into one library, and macOS /
+// Windows file systems ignore case and decompose Unicode accents.
+export const toNormalizedFileNameKey = (filePath: string) =>
+  path.basename(filePath).normalize('NFC').toLowerCase();
+
+export const findDuplicateBasenames = (
+  filePaths: string[],
+): DuplicateBasenameGroup[] => {
+  const byBasename = filePaths.reduce((groups, filePath) => {
+    const key = toNormalizedFileNameKey(filePath);
+    const existing = groups.get(key) ?? [];
+
+    existing.push(filePath);
+    groups.set(key, existing);
+
+    return groups;
+  }, new Map<string, string[]>());
+
+  return Array.from(byBasename.entries())
+    .filter(([, paths]) => paths.length > 1)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([normalizedFileName, paths]) => ({
+      normalizedFileName,
+      filePaths: [...paths].sort((a, b) => a.localeCompare(b)),
+    }));
+};
 
 /**
- * Plans renames without letting any song replace another: a rename whose
- * target is another song's file, or the target of a second rename, is a
- * conflict instead.
+ * Plans renames without letting any song replace another or collide with a
+ * song in another folder: a rename whose target basename matches another
+ * song's file, or the target of a second rename, is a conflict instead.
  */
 export const planFileRenames = (requestedRenames: FileRename[]): RenamePlan => {
-  const existingFileKeys = new Set(
-    requestedRenames.map(({ from }) => toFileKey(from)),
+  const existingCountByKey = requestedRenames.reduce(
+    (counts, { from }) =>
+      counts.set(
+        toNormalizedFileNameKey(from),
+        (counts.get(toNormalizedFileNameKey(from)) ?? 0) + 1,
+      ),
+    new Map<string, number>(),
   );
   const changedRenames = requestedRenames.filter(({ from, to }) => from !== to);
   const renameCountByTarget = changedRenames.reduce(
     (counts, { to }) =>
-      counts.set(toFileKey(to), (counts.get(toFileKey(to)) ?? 0) + 1),
+      counts.set(
+        toNormalizedFileNameKey(to),
+        (counts.get(toNormalizedFileNameKey(to)) ?? 0) + 1,
+      ),
     new Map<string, number>(),
   );
-  const isConflict = ({ from, to }: FileRename) =>
-    renameCountByTarget.get(toFileKey(to)) !== 1 ||
-    (toFileKey(to) !== toFileKey(from) && existingFileKeys.has(toFileKey(to)));
+  const isConflict = ({ from, to }: FileRename) => {
+    const fromKey = toNormalizedFileNameKey(from);
+    const toKey = toNormalizedFileNameKey(to);
+    const existingCountAtTarget = existingCountByKey.get(toKey) ?? 0;
+
+    return (
+      renameCountByTarget.get(toKey) !== 1 ||
+      (toKey !== fromKey
+        ? existingCountAtTarget > 0
+        : existingCountAtTarget > 1)
+    );
+  };
 
   return {
     renames: changedRenames.filter(negate(isConflict)),

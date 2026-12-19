@@ -7,9 +7,11 @@ import isCI from 'is-ci';
 import { flow } from 'lodash-es';
 import path from 'path';
 import {
+  applyDefaultGroupVersion,
   contentReplacerReprocessor,
   contentStructureReprocessor,
   getCandidatesDir,
+  getDefaultVersionForFilePath,
   getVerifiedDir,
   logFileWithLinkInConsole,
   logProcessingFile,
@@ -17,12 +19,15 @@ import {
 } from '../src/index.js';
 import './env.js';
 
-const run = async (dir: string) => {
+const run = async (dir: string, verifiedDir?: string) => {
   console.log(`"Reprocessing file contents from ${dir} directory.."`);
 
   (await readTxtFilesRecursively(dir)).forEach((filePath) => {
     const songContent = fs.readFileSync(filePath).toString();
     const fileName = path.basename(filePath);
+    const defaultGroupVersion = verifiedDir
+      ? getDefaultVersionForFilePath(filePath, verifiedDir)
+      : undefined;
     logProcessingFile(fileName, 'file contents');
     logFileWithLinkInConsole(filePath);
 
@@ -31,12 +36,15 @@ const run = async (dir: string) => {
       flow([
         contentReplacerReprocessor.reprocess,
         contentStructureReprocessor.reprocess,
+        (content: string) =>
+          applyDefaultGroupVersion(content, defaultGroupVersion),
       ])(songContent),
     );
   });
 };
 
-await run(getVerifiedDir());
+const verifiedDir = getVerifiedDir();
+await run(verifiedDir, verifiedDir);
 if (!isCI) {
   await run(getCandidatesDir());
 }
