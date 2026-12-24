@@ -1,0 +1,24 @@
+[title]
+Minunată noapte sfântă {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {grupe școala duminicală}, genre: {*}, rcId: {*}, id: {fjPetW8N6eV93f9y4XuNT7}, contentHash: {345935}}
+
+[sequence]
+v1,c,v2,c,v3,c
+
+[v1]
+Minunată noapte sfântă, ne-ai adus un Pruncușor.
+Isus, Isus, Isus e al nost’ Mântuitor.
+
+[c]
+Să-I cântăm cu îngerii,
+Să-I cântăm cu toții:
+Slavă lui Isus!
+Și să ne fie Pruncul bun
+Bucurie de Crăciun!
+
+[v2]
+Steaua arde tare, magii o zăresc
+Și toți trei la iesle pe Prunc Îl proslăvesc.
+
+[v3]
+Profeția s-a-mplinit, căci Mesia a venit.
+Isus, Isus, Isus, viață ne-ai dăruit.

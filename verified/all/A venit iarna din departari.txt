@@ -1,5 +1,5 @@
 [title]
-A venit iarna din depărtări {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {g13ioaNFXZEnEaG8FiAcdT}, contentHash: {f0046a}}
+A venit iarna din depărtări {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {g13ioaNFXZEnEaG8FiAcdT}, contentHash: {ddda8b}}
 
 [sequence]
 v1.1,v1.2,v2.1,v2.2,v3.1,v3.2
@@ -28,8 +28,8 @@ Pentru copii.
 
 [v3.1]
 A venit Domnul din depărtări
-Și ninge, ninge peste mări și țări
-Și ninge, ninge și peste casa mea
+Și ninge, ninge peste mări și țări,
+Și ninge, ninge și peste casa mea,
 Și ninge, ninge, ninsă-i cărarea mea.
 
 [v3.2]

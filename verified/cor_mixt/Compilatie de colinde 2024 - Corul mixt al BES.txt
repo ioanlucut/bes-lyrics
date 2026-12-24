@@ -1,5 +1,5 @@
 [title]
-Compilație de colinde 2024 {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols; cântări combinate}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {ir68V9W8v5VhejHLqZgmZ3}, contentHash: {5723c7}}
+Compilație de colinde 2024 {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols; cântări combinate}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {ir68V9W8v5VhejHLqZgmZ3}, contentHash: {6b134a}}
 
 [sequence]
 v1,c,v2,c,c2,v3,v4,v5,v6,v7,v8,e
@@ -42,15 +42,15 @@ Pe Cel ce mântuire ne-a adus, osana!
 [v6]
 Cu bucurie să cântați: Mesia S-a născut,
 Vă închinați, Îl lăudați, pământ și cer de sus,
-Pământ și cer de sus, cântați pământ și cer de sus!
+Pământ și cer de sus, cântați, pământ și cer de sus!
 
 [v7]
-Cu bucurie să primiți pe Regele ceresc,
+Cu bucurie să-L primiți pe Regele ceresc,
 În inimă, cu dragoste, El să-Și găsească loc,
 Cu drag El să-Și găsească loc!
 
 [v8]
-În măreție va domni cu-ai Săi răscumpărați,
+În măreție va domni cu-ai Săi răscumpărați.
 Veniți cu toți să-L adorăm și să-L servim pe El,
 Veniți să Îl servim pe El!
 

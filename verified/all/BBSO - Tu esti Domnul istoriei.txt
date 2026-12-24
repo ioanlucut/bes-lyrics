@@ -1,17 +1,17 @@
 [title]
-Tu ești Domnul istoriei {alternative: {*}, composer: {BBSO}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {wwGn94W6nfyhgpYWzi9pEf}, contentHash: {365b09}}
+Tu ești Domnul istoriei {alternative: {*}, composer: {BBSO}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {wwGn94W6nfyhgpYWzi9pEf}, contentHash: {aafe48}}
 
 [sequence]
 v1.1,v1.2,c,v2,c,v3,c
 
 [v1.1]
-Dumnezeu venit de sus
+Dumnezeu venit de sus,
 Mântuirea mi-ai adus în chip de rob.
-Pân’ la moarte-ai ascultat
-Domn al vieții întrupat și-ai suferit.
+Pân’ la moarte-ai ascultat,
+Domn al vieții întrupat, și-ai suferit.
 
 [v1.2]
-Ca să vindeci rana grea
+Ca să vindeci rana grea,
 Ai răbdat pedeapsa mea, biruitor.
 Tot păcatul ce Te-a frânt
 L-ai spălat cu sânge sfânt, mântuitor.
@@ -19,7 +19,7 @@ L-ai spălat cu sânge sfânt, mântuitor.
 [c]
 /: Fiu iubit, Te-ai smerit coborând în lumea mea
 Și Te-ai dus pân’ la crucea grea.
-Ai iertat, pe Calvar, și păcatul meu murdar,
+Ai iertat pe Calvar și păcatul meu murdar.
 Toată slava e a Ta! :/
 
 [v2]
@@ -30,5 +30,5 @@ Cât m-ai iubit, cât m-ai iubit!
 [v3]
 /: Tu ești Domnul istoriei,
 Tu ești Domnul bun,
-Ești a lumii speranță,
+Ești a lumii speranță.
 Noi Te vom urma, Te vom urma! :/

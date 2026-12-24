@@ -1,5 +1,5 @@
 [title]
-Laudă fie {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {aPVVJhigjQ2cjXHBei8a63}, contentHash: {98593e}}
+Laudă fie {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {aPVVJhigjQ2cjXHBei8a63}, contentHash: {961d7a}}
 
 [sequence]
 v1,v2,e
@@ -12,7 +12,7 @@ Regelui născut la Betleem!
 
 [v2]
 /: Hai, deschide inima ta
-Să găsești minunea din ea,
+Să găsești minunea din ea;
 Într-o iesle și-n viața ta
 S-a născut Mesia! :/
 

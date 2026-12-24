@@ -1,0 +1,42 @@
+[title]
+Dumnezeu a folosit lumina {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {grupe școala duminicală}, genre: {*}, rcId: {*}, id: {bWLQuoo8qt85ApCcjSwdFD}, contentHash: {6f84a0}}
+
+[sequence]
+v1,v2,v3,v4,v5,v6,v7,v8
+
+[v1]
+Dumnezeu a folosit lumina, o lumină,
+Magilor să le dea vestea bună, vestea bună.
+
+[v2]
+/: Drumul lung ce-aveau de dus
+Către Pruncul scump, Isus,
+Printr-o stea El i-a condus. :/
+
+[v3]
+Dumnezeu a folosit lumina, o lumină,
+La păstori s-aducă vestea bună, vestea bună.
+
+[v4]
+/: Ceru-ntreg s-a luminat,
+Cor de îngeri a cântat:
+„Slavă Celui Preaînalt!”
+Ce minune! :/
+
+[v5]
+Isus este Lumina lumii, El, Lumina.
+Nu-i poveste, El azi îți spune, azi îți spune:
+
+[v6]
+/: „Crede-n Mine, ‘n jertfa Mea,
+De păcat te voi ierta,
+Viață veșnică-ți voi da,
+Eu, Lumina.” :/
+
+[v7]
+Dumnezeu a folosit lumina, o lumină,
+Lumii-ntregi s-aducă vestea bună, vestea bună.
+
+[v8]
+/: Prin Isus, Pruncul divin, mântuire noi primim
+Și iertați să fim deplin de păcate. :/

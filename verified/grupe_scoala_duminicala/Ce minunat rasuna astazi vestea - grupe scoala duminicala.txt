@@ -1,11 +1,11 @@
 [title]
-Ce minunat răsună astăzi vestea {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {grupe școala duminicală}, genre: {*}, rcId: {*}, id: {bwjcdEJR1SPUqHU82HYok9}, contentHash: {2fd778}}
+Ce minunat răsună astăzi vestea {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {grupe școala duminicală}, genre: {*}, rcId: {*}, id: {bwjcdEJR1SPUqHU82HYok9}, contentHash: {ae621b}}
 
 [sequence]
 v1,v2,v3,v4,v5,v6,v7
 
 [v1]
-Ce minunat răsună astăzi vestea,
+Ce minunat răsună astăzi vestea!
 În Betleem s-a împlinit minunea:
 Azi Isus S-a născut, Lumina lumii, Lumina lumii!
 
@@ -19,27 +19,27 @@ Vino cu noi să Îl vedem
 Pe Pruncul sfânt din Betleem,
 Pe Domnul fără de-nceput
 Ce a venit pe-acest pământ,
-Pe Isus, Lumina lumii, lumina lumii.
+Pe Isus, Lumina lumii, Lumina lumii.
 
 [v4]
 Și peste ani Mielul cel sfânt va crește,
 Viața-Și va da și cei ce-n El vor crede
-Vor fi răscumpărați, ce mare minune, Lumina lumii!
+Vor fi răscumpărați. Ce mare minune, Lumina lumii!
 
 [v5]
 Până și noi vom crește mari odată
 Și-L vom căuta pe Cel
 Ce-n noapte a venit chiar în Betleem,
-Lumina lumii, lumina lumii.
+Lumina lumii, Lumina lumii.
 
 [v6]
 Vino cu noi să Îl vedem
 Pe Pruncul sfânt din Betleem,
 Pe Domnul fără de-nceput
 Ce a venit pe-acest pământ,
-Pe Isus, Lumina lumii, lumina lumii.
+Pe Isus, Lumina lumii, Lumina lumii.
 
 [v7]
-Până atunci noi Te rugăm, Isuse, ai grijă de noi,
+Până atunci noi Te rugăm, Isuse: ai grijă de noi,
 Să ne ajuți să nu uităm că Tu rămâi mereu
 Lumina lumii, Lumina lumii!

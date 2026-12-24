@@ -1,19 +1,19 @@
 [title]
-Veniți toți credincioșii {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {xwqVWHn7LssD43WVE2Tpxa}, contentHash: {61a07e}}
+Veniți, toți credincioșii {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {xwqVWHn7LssD43WVE2Tpxa}, contentHash: {df2b29}}
 
 [sequence]
 v1,v2,e
 
 [v1]
-Veniți toți credincioșii azi cu bucurie,
+Veniți, toți credincioșii, azi cu bucurie,
 Veniți, o, veniți cu toți la Betleem!
-Să ne-nchinăm Lui, Rege în mărire,
+Să ne-nchinăm Lui, Rege în mărire!
 /: Veniți să ne-nchinăm Lui, :/ (x2)
 Veniți să ne-nchinăm lui Dumnezeu!
 
 [v2]
 Cântă cor de îngeri, cântă osanale,
-Cântă și tu popor al Domnului
+Cântă și tu, popor al Domnului:
 Glorie și laudă Celui venit din slavă!
 /: Veniți să ne-nchinăm Lui, :/ (x2)
 Veniți să ne-nchinăm lui Dumnezeu!

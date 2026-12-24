@@ -1,14 +1,14 @@
 [title]
-S-a-ntrupat Cuvântul {alternative: {*}, composer: {Nicu Rusu}, writer: {Nicu Rusu}, arranger: {Marian Fedur}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {jGuJsBob9cqqbwV1hZBcvR}, contentHash: {ac900c}}
+S-a-ntrupat Cuvântul {alternative: {*}, composer: {Nicu Rusu}, writer: {Nicu Rusu}, arranger: {Marian Fedur}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {jGuJsBob9cqqbwV1hZBcvR}, contentHash: {785a26}}
 
 [sequence]
 v1.1,v1.2,c,v2.1,v2.2,c,v3.1,v3.2,c,e
 
 [v1.1]
 La început era Cuvântul,
-Cuvântul sfânt ce-i Dumnezeu,
+Cuvântul sfânt ce-i Dumnezeu.
 El e viața și lumina,
-speranța sufletului meu.
+Speranța sufletului meu.
 
 [v1.2]
 El a venit lăsându-Și slava
@@ -20,7 +20,7 @@ Speranță-n ziua de apoi.
 /: S-a întrupat Cuvântul, Lumina a venit,
 S-a-nfiorat pământul pe el când a pășit,
 S-a încheiat robia păcatului adamic,
-Pe tron e azi Lumina și ea domnește-n veci. :/
+Pe tron e azi Lumina și Ea domnește-n veci. :/
 
 [v2.1]
 Lumina a venit în lume
@@ -31,7 +31,7 @@ Lega pământul sub blestem.
 [v2.2]
 Cu toții pribegeam prin noapte,
 Eram pierduți, morți în păcat,
-Aveam nevoie de Lumină,
+Aveam nevoie de Lumină;
 Ea a venit și ne-a salvat.
 
 [v3.1]
@@ -48,4 +48,4 @@ Trăim prin har o viață sfântă,
 
 [e]
 Pe tron e azi Lumina, pe tron e azi Lumina
-Și ea domnește-n veci!
+Și Ea domnește-n veci!

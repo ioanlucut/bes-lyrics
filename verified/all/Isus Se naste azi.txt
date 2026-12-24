@@ -1,5 +1,5 @@
 [title]
-Isus Se naște azi {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {7ktGTfxayr6B47kidDaSyQ}, contentHash: {9be2c5}}
+Isus Se naște azi {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {7ktGTfxayr6B47kidDaSyQ}, contentHash: {144dc8}}
 
 [sequence]
 v1,c,v2,c,c2,c
@@ -13,14 +13,14 @@ Vestea bună de Crăciun o colindăm:
 [c]
 Isus Se naște azi. Ca-n fiecare an, e sărbătoare,
 Din inimi noi Îi dăm onoare.
-El, din veșnicie azi, în dar, cu bucurie,
+El, din veșnicie, azi, în dar, cu bucurie,
 Lumii-aduce mântuire!
 
 [v2]
 Azi, de pe drum mai rătăcești,
 Hai la El, așa cum ești, iertare să primești,
 Hai, cântă-I Lui cu noi acum,
-Amintește-Ți de venirea Pruncului!
+Amintește-ți de venirea Pruncului!
 
 [c2]
 /: Glorie, în veci noi Te-adorăm,

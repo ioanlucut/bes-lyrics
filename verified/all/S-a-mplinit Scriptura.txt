@@ -1,5 +1,5 @@
 [title]
-S-a-mplinit Scriptura {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {u1wqRqs59i86QMAeqgWFoL}, contentHash: {c7fa75}}
+S-a-mplinit Scriptura {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {u1wqRqs59i86QMAeqgWFoL}, contentHash: {eab745}}
 
 [sequence]
 v1,v2,v3
@@ -10,11 +10,11 @@ S-a-mplinit Scriptura:
 Prunc dumnezeiesc, Pruncul Sfânt ceresc. :/
 
 [v2]
-S-a născut în Betleem, hai, veniți la El!
-/: Veniți la Betleem, maica a născut
+S-a născut în Betleem; hai, veniți la El!
+/: Veniți la Betleem: maica a născut
 Prunc din Duhul Sfânt. :/
 
 [v3]
 La ieslea Sa
-/: Magii au adus daruri lui Isus
-Haideți să-I cântăm și Să-L lăudăm! :/
+/: Magii au adus daruri lui Isus.
+Haideți să-I cântăm și să-L lăudăm! :/

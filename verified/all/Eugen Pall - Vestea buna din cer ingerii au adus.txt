@@ -1,5 +1,5 @@
 [title]
-Vestea bună din cer îngerii au adus {alternative: {*}, composer: {Eugen Pall}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {*}, genre: {*}, rcId: {*}, id: {fqF9W5VCVtMkumPoahSM71}, contentHash: {9cfb9e}}
+Vestea bună din cer îngerii au adus {alternative: {*}, composer: {Eugen Pall}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {*}, genre: {*}, rcId: {*}, id: {fqF9W5VCVtMkumPoahSM71}, contentHash: {073bcb}}
 
 [sequence]
 v1,c,v2,c,v3,c
@@ -11,17 +11,17 @@ S-a născut al lumii Salvator!
 Să mântuiască tot ce e pierdut. :/
 
 [c]
-/: S-a născut, în Betleem,
+/: S-a născut în Betleem
 Mesia, aleluia, Emanuel! :/
 
 [v2]
-Îngerii preamăresc minunatul moment
+Îngerii preamăresc minunatul moment,
 Căci salvarea prin El a venit.
 /: Osanale în cer, pace jos pe pământ
 Între oameni plăcuți Domnului! :/
 
 [v3]
-Magi, păstorii-au adus pruncului mic, Isus,
+Magi, păstori I-au adus Pruncului mic, Isus,
 Alte daruri, cântând bucuroși.
 /: De aceea și noi vrem prin cânt să-L slăvim
 Pe Acela ce mult ne-a iubit! :/

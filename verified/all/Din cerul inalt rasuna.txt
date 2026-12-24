@@ -1,5 +1,5 @@
 [title]
-Din cerul înalt răsună {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {pnbJH3BqNHVLKsYdHNusDq}, contentHash: {0899bf}}
+Din cerul înalt răsună {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {pnbJH3BqNHVLKsYdHNusDq}, contentHash: {0376d9}}
 
 [sequence]
 v1,c,v2,c,v3,c
@@ -25,5 +25,5 @@ Să laude toți pe Dumnezeu
 [v3]
 Să-L încoronăm pe Isus
 Ca pe-un mare-mpărat, care mult ne-a iubit,
-Care pentru noi, pe Sine,
+Care pentru noi pe Sine
 S-a dat și-a fost răstignit.

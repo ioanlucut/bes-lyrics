@@ -1,12 +1,12 @@
 [title]
-Slavă, slavă în ceruri {alternative: {*}, composer: {Corneliu Matei}, writer: {*}, arranger: {Marian Fedur}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols; cântări combinate}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {2yeamtyUTsEnpktNCZM2RB}, contentHash: {bc8a95}}
+Slavă, slavă în ceruri {alternative: {*}, composer: {Corneliu Matei}, writer: {*}, arranger: {Marian Fedur}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols; cântări combinate}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {2yeamtyUTsEnpktNCZM2RB}, contentHash: {7f08fc}}
 
 [sequence]
 v1,c,v2,c,c2,e
 
 [v1]
 O stea luminează o iesle-aici jos,
-Totul e-n freamăt e-atât de frumos!
+Totul e-n freamăt, e-atât de frumos!
 Întregul văzduh de îngeri e plin,
 Se-aude cântând azi primul colind:
 
@@ -16,7 +16,7 @@ Se-aude cântând azi primul colind:
 
 [v2]
 Din ceruri coboară azi Prințul divin,
-În lumea noastră atât de umil,
+În lumea noastră, atât de umil,
 Să ne-aducă pace, iertare în dar,
 La toți mântuire prin sfântul Său har!
 
@@ -25,6 +25,6 @@ La toți mântuire prin sfântul Său har!
 
 [e]
 El este Domn, Hristos în veci e Rege,
-Iubirea, slava Lui o preamărim,
-Iubirea, slava Lui o preamărim,
+Iubirea, slava Lui le preamărim,
+Iubirea, slava Lui le preamărim.
 Amin, în veci amin!
