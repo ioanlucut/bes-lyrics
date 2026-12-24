@@ -1,5 +1,5 @@
 [title]
-Astăzi iarăși e Crăciun {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {i3hGzUX6bMkLme4HAHQHLS}, contentHash: {e458ed}}
+Astăzi iarăși e Crăciun {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {i3hGzUX6bMkLme4HAHQHLS}, contentHash: {b53408}}
 
 [sequence]
 v1,c,v2,c,v3,c

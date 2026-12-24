@@ -1,5 +1,5 @@
 [title]
-O noapte preasfântă {alternative: {Strălucește pământul în stele-mbrăcat}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {qxi2C5U5aDdpUACxV29CTn}, contentHash: {9c809a}}
+O noapte preasfântă {alternative: {Strălucește pământul în stele-mbrăcat}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {qxi2C5U5aDdpUACxV29CTn}, contentHash: {c3c736}}
 
 [sequence]
 v1,v2,v3,v4,v5

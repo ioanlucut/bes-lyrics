@@ -1,5 +1,5 @@
 [title]
-Sublimă stea {alternative: {*}, composer: {Nelu Mureșan}, writer: {*}, arranger: {Marian Fedur}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {1PMbBjYUuP7djeZPJq5hNw}, contentHash: {cf6ab8}}
+Sublimă stea {alternative: {*}, composer: {Nelu Mureșan}, writer: {*}, arranger: {Marian Fedur}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {1PMbBjYUuP7djeZPJq5hNw}, contentHash: {9084d8}}
 
 [sequence]
 v1,v2,v3

@@ -1,5 +1,5 @@
 [title]
-Păstorii au alergat {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {dRGYekB64jEdyEZmCE2saC}, contentHash: {12d395}}
+Păstorii au alergat {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {dRGYekB64jEdyEZmCE2saC}, contentHash: {a530ff}}
 
 [sequence]
 v1,c,v2,c,b,c,v3,c

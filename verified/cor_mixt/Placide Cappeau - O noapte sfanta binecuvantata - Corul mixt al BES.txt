@@ -1,5 +1,5 @@
 [title]
-O, noapte sfântă, binecuvântată {alternative: {*}, composer: {Placide Cappeau}, writer: {Adolphe Adam; Valentin Popovici}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {nPQ9yPhQmPCSM1cysbBHMp}, contentHash: {e1d99e}}
+O, noapte sfântă, binecuvântată {alternative: {*}, composer: {Placide Cappeau}, writer: {Adolphe Adam; Valentin Popovici}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul mixt al BES}, genre: {*}, rcId: {*}, id: {nPQ9yPhQmPCSM1cysbBHMp}, contentHash: {f1eae2}}
 
 [sequence]
 v1.1,v1.2,v2.1,v2.2,v3.1,v3.2,e

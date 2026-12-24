@@ -1,5 +1,5 @@
 [title]
-O, Prunc divin, slava Tu ai părăsit {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {jrk7Z8YfLtydCY244nSPyU}, contentHash: {e27936}}
+O, Prunc divin, slava Tu ai părăsit {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {*}, id: {jrk7Z8YfLtydCY244nSPyU}, contentHash: {e8b3e2}}
 
 [sequence]
 v1,c,v2,c

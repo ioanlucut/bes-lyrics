@@ -1,5 +1,5 @@
 [title]
-Dumnezeu a folosit lumina {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {grupe școala duminicală}, genre: {*}, rcId: {*}, id: {*}, contentHash: {*}}
+Dumnezeu a folosit lumina {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {grupe școala duminicală}, genre: {*}, rcId: {*}, id: {bWLQuoo8qt85ApCcjSwdFD}, contentHash: {6f84a0}}
 
 [sequence]
 v1,v2,v3,v4,v5,v6,v7,v8
