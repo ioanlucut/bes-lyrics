@@ -5,15 +5,15 @@
 v1,c,v2,c,v3,c
 
 [v1]
-Îngerul din cer vestise: Isus S-a născut,
-Precum Dumnezeu promise, astfel S-a făcut.
+Îngerul din cer vestise: „Isus S-a născut!”
+Precum Dumnezeu promise, astfel s-a făcut.
 
 [c]
-S-a născut în Betleem, scumpul nost’ Mântuitor,
-/: Isus, plin de glorii, S-a născut în Betleem :/
+S-a născut în Betleem scumpul nost’ Mântuitor.
+/: Isus, plin de glorii, S-a născut în Betleem. :/
 
 [v2]
-Păcătoșii toți să vină, astăzi S-a născut
+Păcătoșii toți să vină: astăzi S-a născut
 Cel care nu are margini, Cel făr’ de-nceput.
 
 [v3]

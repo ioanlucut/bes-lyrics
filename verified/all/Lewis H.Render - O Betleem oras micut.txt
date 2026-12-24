@@ -5,10 +5,10 @@ O, Betleem, oraș micuț {alternative: {*}, composer: {Lewis H.Render}, writer: 
 v1,v2,v3
 
 [v1]
-O, Betleem, oraș micuț cum dormi de liniștit
+O, Betleem, oraș micuț, cum dormi de liniștit
 În timp ce mii de stele sus, aleargă-n infinit.
-La Tine-n întuneric, Lumina S-a născut,
-O iesle-n staul doar ai dat, Celui făr-de-nceput.
+La tine-n întuneric, Lumina S-a născut,
+O iesle-n staul doar ai dat, Celui făr’ de-nceput.
 
 [v2]
 Pe când dormeai nepăsător, Mesia a venit
@@ -17,7 +17,7 @@ O, steaua dimineții, vestește-I nașterea
 Pământu-ntreg să răsune, acum de slava Sa.
 
 [v3]
-Azi, Te rugăm cobori la noi, Copil din Betleem,
+Azi, Te rugăm, cobori la noi, Copil din Betleem,
 Aruncă afară orice păcat, pe Tine doar Te vrem.
 Ne îndulcește viața, în lumea de nevoi,
 O, scumpe, Domn Emanuel, vino, rămâi cu noi!

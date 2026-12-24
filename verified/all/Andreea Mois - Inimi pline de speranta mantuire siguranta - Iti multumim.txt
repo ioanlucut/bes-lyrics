@@ -11,7 +11,7 @@ Bucurie, pace sfântă, magi se-nchină, îngeri cântă,
 Iată vestea: S-a născut Isus!
 
 [c1.1]
-Îți mulțumim că ai venit,
+Îți mulțumim că ai venit.
 Profeți din timp Te-au profețit
 Că vei veni ca Domn și Împărat.
 
@@ -21,9 +21,9 @@ Că vei veni ca Domn și Împărat.
 Părinte drag, să fii glorificat!
 
 [v2]
-Coruri sfinte Te măresc, Pruncule dumnezeiesc,
+Coruri sfinte Te măresc, Pruncule dumnezeiesc.
 Azi în inimi S-a născut Isus.
-Pacea Ta, iubirea sfântă, harul Tău ne binecuvântă
+Pacea Ta, iubirea sfântă, harul Tău ne binecuvântă.
 Azi în inimi S-a născut Isus.
 
 [v3]

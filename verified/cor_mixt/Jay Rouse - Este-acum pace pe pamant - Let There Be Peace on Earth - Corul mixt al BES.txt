@@ -6,14 +6,14 @@ v1.1,v1.2,v1.1,v1.2,v2,v1.1,v1.2,e
 
 [v1.1]
 Este-acum pace pe pământ,
-Dragostea-ntrece orice gând,
+Dragostea-ntrece orice gând.
 Te bucură azi: Isus a venit,
 Profețiile s-au împlinit!
 
 [v1.2]
 Este-acum pace pe pământ,
 Cerul tresaltă-ntr-un gând,
-Lumina a venit cum profeții au vestit,
+Lumina a venit, cum profeții au vestit,
 E din plin pace pe pământ!
 
 [v2]

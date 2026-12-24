@@ -5,17 +5,17 @@ Astăzi iarăși e Crăciun {alternative: {*}, composer: {*}, writer: {*}, arran
 v1,c,v2,c
 
 [v1]
-Astăzi iarăși e Crăciun, auzi cântece răsun!
-Și ne amintim voioși, azi că S-a născut Hristos.
-Domnul cerul a lăsat și de noi s-a îndurat,
+Astăzi iarăși e Crăciun, auzi, cântece răsun’!
+Și ne amintim voioși azi că S-a născut Hristos.
+Domnul cerul a lăsat și de noi S-a îndurat,
 Într-o iesle S-a născut, ce iubire a avut!
 
 [c]
 Astăzi iarăși e Crăciun, e Crăciun, e Crăciun,
-Auzi cântece răsun, pentru că e iar Crăciun.
+Auzi cântece răsun’, pentru că e iar Crăciun.
 
 [v2]
-Astăzi iarăși e Crăciun, auzi cântece răsun,
+Astăzi iarăși e Crăciun, auzi, cântece răsun’!
 Copilași și oameni mari, bucuroși suntem toți iar.
-Pot să fiu eu întristat de Isus când sunt salvat?
+Pot să fiu eu întristat de Isus, când sunt salvat,
 De când e al meu Păstor și al meu Ocrotitor?

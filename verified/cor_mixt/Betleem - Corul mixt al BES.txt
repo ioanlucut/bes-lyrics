@@ -5,10 +5,10 @@ Betleem {alternative: {*}, composer: {*}, writer: {*}, arranger: {*}, interprete
 v1,v2,v3,c,v4,v5,e
 
 [v1]
-O, Betleem, oraș micuț cum dormi de liniștit
-În timp ce mii de stele sus aleargă-n infinit.
-La Tine-n întuneric Lumina S-a născut,
-O iesle-n staul doar ai dat Celui făr-de-nceput.
+O, Betleem, oraș micuț, cum dormi de liniștit
+În timp ce mii de stele sus aleargă-n infinit!
+La tine-n întuneric Lumina S-a născut;
+O iesle-n staul doar ai dat Celui făr’ de-nceput.
 
 [v2]
 Pe când dormeai nepăsător, Mesia a venit
@@ -18,19 +18,19 @@ Pământu-ntreg răsune-acum și-n veci de slava Sa!
 
 [v3]
 Betleem, oraș mic și ne-nsemnat,
-Tu astăzi vezi minuni,
+Tu astăzi vezi minuni;
 Har bogat în tine s-a revărsat
 Prin Păstoru-acestei lumi!
 
 [c]
 Aleluia răsună pe pământ,
 Aleluia sus în cer,
-Betleeme ești binecuvântat,
+Betleeme, ești binecuvântat,
 Ai primit pe Pruncul sfânt!
 
 [v4]
 Doar un loc umil, doar o iesle jos
-Tu Domnului I-ai dat,
+Tu Domnului I-ai dat;
 Totuși, veșnicul Dumnezeu a vrut
 Să vezi darul minunat.
 

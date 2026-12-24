@@ -1,5 +1,5 @@
 [title]
-Nu a fost și nu va fi vreodată {alternative: {*}, composer: {*}, writer: {*}, arranger: {Marian Fedur}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {Corul bărbătesc al BES}, genre: {*}, rcId: {*}, id: {mP9LaquqSWhr2oFwzrBSKn}, contentHash: {68d4fb}}
+Nu a fost și nu va fi vreodată {alternative: {*}, composer: {*}, writer: {*}, arranger: {Marian Fedur}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {Corul bărbătesc al BES}, genre: {*}, rcId: {*}, id: {mP9LaquqSWhr2oFwzrBSKn}, contentHash: {68d4fb}}
 
 [sequence]
 v1.1,v1.2,c,v2.1,v2.2,c,e
@@ -14,10 +14,10 @@ S-a născut un Prunc preasfânt.
 Nu se va mai auzi vreodată
 De un Fiu de Dumnezeu,
 El, ce singur veni din Tatăl,
-Minunatul salvator, Isus.
+Minunatul Salvator, Isus.
 
 [c]
-/: Cântați-I slavă, slavă voi toți de pe pământ,
+/: Cântați-I slavă, slavă, voi toți de pe pământ,
 Cântați-I Celui ce veșnic rămâne al Său Cuvânt! :/
 
 [v2.1]

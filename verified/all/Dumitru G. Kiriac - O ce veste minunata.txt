@@ -6,16 +6,20 @@ v1,v2,v3,v4
 
 [v1]
 O, ce veste minunată în Betleem ni s-arată:
-/: Astăzi S-a născut Cel făr-de-nceput, cum au spus prorocii. :/
+/: Astăzi S-a născut Cel făr’ de-nceput,
+Cum au spus prorocii. :/
 
 [v2]
-Că la Betleem Maria săvârșind călătoria,
-/: Într-un mic sălaș lângă-acel oraș, naște pe Mesia. :/
+Că la Betleem Maria, săvârșind călătoria,
+/: Într-un mic sălaș, lângă-acel oraș,
+Naște pe Mesia. :/
 
 [v3]
 Pe Fiul Cel din vecie, ce L-a trimis Tatăl mie
-/: Să se nască, și să crească să ne mântuiască. :/
+/: Să se nască, și să crească,
+Să ne mântuiască. :/
 
 [v4]
-E Isus, Păstorul mare, turmă ca El nimeni n-are.
-/: Noi Îl lăudăm și ne închinăm cu credință mare. :/
+E Isus, Păstorul mare; turmă ca El nimeni n-are.
+/: Noi Îl lăudăm și ne închinăm
+Cu credință mare. :/

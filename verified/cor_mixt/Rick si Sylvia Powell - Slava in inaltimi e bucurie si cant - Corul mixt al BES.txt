@@ -5,19 +5,19 @@ Slavă în înălțimi, e bucurie și cânt {alternative: {*}, composer: {Rick �
 v1,c,v2,c,v3,c
 
 [v1]
-Slavă în înălțimi, e bucurie și cânt,
+Slavă în înălțimi, e bucurie și cânt:
 Fiul lui Dumnezeu va fi trimis din cer.
 Vă bucurați și cântați toți,
 Dați slavă în înălțimi!
 
 [c]
-Pace pe pământ, e voie bună-ntre frați,
-O, sfântă noapte de har, coborâtă-i în dar!
-Vă bucurați și cântați toți,
+Pace pe pământ, e voie bună-ntre frați.
+O sfântă noapte de har coborâtă-i în dar!
+Vă bucurați și cântați toți:
 E pace pe pământ!
 
 [v2]
-Sfântă e noaptea de har,
+Sfântă e noaptea de har:
 Fiul trimis în dar
 Mântuire din cer ne-a adus,
 Împăcare cu Tatăl de sus.
@@ -25,5 +25,5 @@ Mântuire din cer ne-a adus,
 [v3]
 Azi Hristos S-a născut,
 Azi Hristos S-a născut!
-Vă bucurați și cântați toți,
+Vă bucurați și cântați toți:
 E pace pe pământ, pace pe pământ!

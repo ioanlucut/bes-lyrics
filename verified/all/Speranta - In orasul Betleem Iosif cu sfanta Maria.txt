@@ -12,10 +12,10 @@ Doar un staul au găsit ca să nască-un Pruncușor.
 
 [v1.2]
 /: Acolo în iesle, jos, S-a născut Isus Hristos,
-Îngeri cântă sus în cer, S-a născut Emanuel! :/
+Îngeri cântă sus în cer: „S-a născut Emanuel!” :/
 
 [v2.1]
-Dar, deodată pe pământ, o lumină se ivește,
+Dar deodată pe pământ, o lumină se ivește,
 La păstorii de pe câmp, îngerul le glăsuiește:
 „Nu vă temeți, căci aduc vestea bună în popor:
 Astăzi S-a născut un Prunc, S-a născut Mântuitor!”
@@ -26,10 +26,10 @@ Iar păstorii din câmpie cântă plini de bucurie! :/
 
 [v3.1]
 Sărbătoarea este mare, chiar și azi sună colindul,
-Vestea bună se aude de răsună-ntreg pământul.
+Vestea bună se aude, de răsună-ntreg pământul.
 Hai, cu toții să cântăm slavă, slavă-n cerul sfânt,
 Pruncului să ne-nchinăm, pace fie pe pământ!
 
 [v3.2]
-/:Acolo în iesle, jos, S-a născut Isus Hristos.
+/: Acolo în iesle, jos, S-a născut Isus Hristos.
 Slavă Ție, Dumnezeu, căci avem pe Fiul Tău! :/

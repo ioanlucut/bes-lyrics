@@ -51,16 +51,16 @@ E din plin pace pe pământ!
 /: Neteziți cărările, munții falnici cu văile
 Și voi toate câmpiile, că se naște Regele!
 Iar prin beznă făcliile și în noapte luminile
-Să alunge dar umbrele că apare Regele!
+Să alunge dar umbrele, că apare Regele!
 Lumina lumii a venit, în noaptea neagră-a răsărit,
-E darul divin ce ne-a fost promis, El a venit, El a venit,
+E darul divin ce ne-a fost promis, El a venit, El a venit.
 Lumina a răsărit, El a venit. :/
 
 [v10]
 Neteziți cărările, munții falnici cu văile
 Și voi toate câmpiile, că se naște Regele!
 Iar prin beznă făcliile și în noapte luminile
-Să alunge dar umbrele că apare Regele!
+Să alunge dar umbrele, că apare Regele!
 Lumina lumii a venit, în noaptea neagră-a răsărit,
 E darul divin ce ne-a fost promis, El a venit, El a venit.
 Lumina a răsărit.
@@ -76,10 +76,10 @@ Ce-a fost vestit s-a împlinit, căci a venit!
 [v12]
 Păstori de strajă-n câmp stăteau,
 În jurul turmei se-adunau,
-Când cerul nopții străluci un cor de îngeri se-auzi:
+Când cerul nopții străluci, un cor de îngeri se-auzi:
 „Nu vă temeți, veste bună vă dăm:
 Veniți, vedeți Regele născut!
-Veniți, vedeți pe regele Isus!”
+Veniți, vedeți pe Regele Isus!”
 
 [v13]
 La Betleem să-L căutați pe Isus, Salvatorul!
@@ -92,8 +92,8 @@ Veniți, vedeți pe regele Isus, noul născut!”
 Păstorii bucuroși pornesc să spună vestea tuturor,
 De-un Copilaș venit din cer, trimis în dar de Dumnezeu.
 „Nu vă temeți, veste bună vă dăm:
-Veniți vedeți, veniți vedeți,
-Să știe toți, S-a născut Isus,
+Veniți, vedeți, veniți, vedeți,
+Să știe toți: S-a născut Isus,
 Regele Isus! S-a născut Isus!”
 
 [v15]
@@ -113,7 +113,7 @@ Cu-al îngerilor cânt.
 [v17]
 /: Să-L slăvim, să-I cântăm în cor:
 Glorie, aleluia noului Salvator,
-Rege sfânt, Copil minunat,
+Rege sfânt, Copil minunat.
 A venit în lume pentru-a fi și eu salvat. :/
 
 [v18]
@@ -125,7 +125,7 @@ Cu toții-mpreună pe El L-au lăudat!
 [v19]
 Să-L slăvim, să-I cântăm în cor:
 Glorie, aleluia noului Salvator,
-Rege sfânt, Copil minunat,
+Rege sfânt, Copil minunat.
 A venit în lume pentru-a fi și eu salvat.
 
 [v20]
@@ -137,21 +137,21 @@ Dacă Îl primești să intre-n viața ta!
 [v21]
 Să-L slăvim, să-I cântăm în cor:
 Glorie, aleluia noului Salvator,
-Rege sfânt, Copil minunat,
+Rege sfânt, Copil minunat.
 A venit în lume pentru-a fi și eu salvat.
 
 [v22]
 Să-L slăvim, să-I cântăm în cor:
 Glorie, aleluia noului Salvator,
-Rege sfânt, Copil minunat,
-/: A venit în lume pentru-a fi și eu salvat, :/
+Rege sfânt, Copil minunat.
+/: A venit în lume pentru-a fi și eu salvat. :/
 A venit aici pentru-a fi și eu salvat!
 
 [v23]
 Bogați trăind în tihnă, mai sus de trai modest,
 Au părăsit confortul pentru steaua din Est.
 Calea părea o taină. Ce poate desluși?
-Curând văzut-au sensul ei ce tare îi uimi.
+Curând văzut-au sensul ei, ce tare îi uimi.
 
 [v24]
 Îl caută magii, urmând măreața stea,
@@ -233,7 +233,7 @@ E din plin pace pe pământ!
 
 [v38]
 Departe-ntr-o iesle, în paie ascuns,
-Culcat printre vite, stă pruncul Isus.
+Culcat printre vite, stă Pruncul Isus.
 Îi cântă și-L leagănă stele de-argint
 Și-ncet Copilașul adoarme zâmbind.
 
@@ -245,8 +245,8 @@ Iar Tu, dă-ne binecuvântarea Ta
 
 [v40]
 Cântă corul îngeresc: „Slavă Tatălui ceresc,
-Pace fie pe pământ!”, S-a născut Copilul sfânt!
-Fiul sfânt demult promis a venit de sus trimis!
+Pace fie pe pământ!” S-a născut Copilul sfânt!
+Fiul sfânt, demult promis, a venit, de sus trimis!
 /: Cântă corul îngeresc: „Slavă Tatălui ceresc!” :/
 
 [v41]
@@ -267,6 +267,6 @@ Lumina a venit cum profeții au vestit,
 
 [v44]
 Sfântă e noaptea de har,
-Fiul trimis în dar mântuire din cer ne-a adus,
+Fiul trimis, în dar, mântuire din cer ne-a adus,
 Împăcare cu Tatăl de sus.
-Azi Hristos S-a născut, azi Hristos s-a născut!
+Azi Hristos S-a născut, azi Hristos S-a născut!

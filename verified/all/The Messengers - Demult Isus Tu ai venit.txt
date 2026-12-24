@@ -7,26 +7,26 @@ v1,v2,v3,v4,v5
 [v1]
 Demult, Isus, Tu ai venit,
 Pe-acest pământ Tu ne-ai găsit,
-/: În lumea noastră de păcat
+/: În lumea noastră de păcat,
 Și-n dragoste Tu ne-ai salvat. :/
 
 [v2]
 Sunt două mii de ani de-atunci,
 De când în Betleem, pe lunci,
-/: Păstorii-au auzit cântând
+/: Păstorii-au auzit cântând:
 „Slavă în cer și pe pământ!” :/
 
 [v3]
-O stea răsare-n Răsărit
+O stea răsare-n Răsărit,
 Pe cei trei magi călăuzind.
-/: Unde e Pruncul-Împărat
-În Betleemu-ndepărtat? :/
+/: „Unde e Pruncul-Împărat
+În Betleemu-ndepărtat?” :/
 
 [v4]
 Azi nu mai e în Betleem,
-Trăiește-i viu la Dumnezeu,
-/: Dar Se coboară pe pământ
-În inima omului frânt! :/
+Trăiește, e viu la Dumnezeu,
+/: Dar Se coboară pe pământ,
+În inima omului frânt. :/
 
 [v5]
 De-L ai pe El, pe Dumnezeu,

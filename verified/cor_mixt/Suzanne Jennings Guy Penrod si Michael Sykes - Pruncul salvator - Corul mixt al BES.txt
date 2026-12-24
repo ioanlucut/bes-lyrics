@@ -20,7 +20,7 @@ Lumea Ta și-un nou destin acum aș vrea!
 Tot trecutul tău îl șterge Pruncul sfânt
 Ce-n ieslea lumii a venit umil.
 Orice vis și-orice nădejde
-Le aduc ca dar ‘naintea Celui sfânt.
+Le aduc ca dar ‘naintea Celui Sfânt.
 
 [c1.2]
 Zorii slavei mă așteaptă
@@ -44,7 +44,7 @@ M-ai salvat, din adâncuri în lumină m-ai adus.
 Tot trecutul tău îl șterge Pruncul sfânt
 Ce-n ieslea lumii a venit umil.
 Orice vis și-orice nădejde
-Le aduc ca dar ‘naintea Celui sfânt.
+Le aduc ca dar ‘naintea Celui Sfânt.
 
 [c2.2]
 Zorii slavei mă așteaptă
@@ -59,7 +59,7 @@ Pentru veci, cu El voi fi!
 
 [v3.2]
 Pentru vecii Îl vom slăvi,
-cântând: glorie, aleluia,
+Cântând: „Glorie, aleluia!”
 Dumnezeu și Om deplin,
 Emanuel și Miel divin,
 
