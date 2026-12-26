@@ -1,5 +1,5 @@
 [title]
-O, vino azi, Emanuel {alternative: {*}, composer: {Luren Daigle}, writer: {*}, arranger: {*}, interpreter: {*}, band: {*}, key: {*}, tempo: {*}, tags: {*}, version: {*}, genre: {*}, rcId: {223552}, id: {vZ6tBTo9U27di7UyVRL7Ch}, contentHash: {be95e6}}
+O, vino azi, Emanuel {alternative: {*}, composer: {*}, writer: {Valentin Popovici}, arranger: {*}, interpreter: {BBSO}, band: {*}, key: {*}, tempo: {*}, tags: {carols}, version: {*}, genre: {*}, rcId: {322885}, id: {vZ6tBTo9U27di7UyVRL7Ch}, contentHash: {0fed7c}}
 
 [sequence]
 v1,c,v2,c,v3,c
@@ -11,16 +11,14 @@ El geme sub povara grea
 Și zorii-așteaptă-n noaptea rea.
 
 [c]
-Săltați, cântați, în Israel
-Va reveni Emanuel!
-Săltați, cântați, în Israel
+Cântați, cântați, în Israel
 Va reveni Emanuel!
 
 [v2]
 O, vino, vino, Răsărit,
 La cei ce-atâta au tânjit
 Ca bezna nopții s-o străpungi
-Și jalea noastră s-o alungi.
+Și jalea noastră s-o alungi!
 
 [v3]
 Tu ești al neamurilor dor,
