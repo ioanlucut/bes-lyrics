@@ -44,7 +44,7 @@ hashes.
 | ------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Lint                     | `lint`                           | ESLint warnings or errors in the TypeScript tooling                                                                                                                                                                                                                                                             |
 | Types                    | `typecheck`                      | TypeScript errors anywhere in the tooling, which the scripts' runner, `tsx`, would otherwise skip because it only transpiles                                                                                                                                                                                    |
-| Formatting               | `lint:format`                    | `README.md`, `docs/` or TypeScript not formatted by Prettier, which `npm run format` fixes                                                                                                                                                                                                                      |
+| Formatting               | `lint:format`                    | `README.md`, `docs/`, `deploy/` or TypeScript not formatted by Prettier, which `npm run format` fixes                                                                                                                                                                                                           |
 | Tests                    | `test:ci`                        | Parser, printer, validator and converter regressions; a song in the library that formats differently on a second pass, or a lead sheet whose TeX leaves an environment open; coverage of `src/` below its floor; docs whose links, example song, allowed characters or section markers no longer match the code |
 | File types               | `verify:file-extensions`         | Anything other than `.txt` in `verified/`                                                                                                                                                                                                                                                                       |
 | Unique IDs               | `verify:uniqueness-of-ids`       | A song without an `id`, or two songs with the same one                                                                                                                                                                                                                                                          |
@@ -154,6 +154,65 @@ The first pin, which stays recorded here when the current one moves, was
 `ebe53cf9df08ae9d1b7fb285724a6becbf456340`: the log of
 [deploy run 51930297678](https://github.com/ioanlucut/bes-lyrics/actions/runs/51930297678)
 shows that this commit was checked out and deployed successfully.
+
+## ProPresenter export
+
+`npm run export:propresenter` writes the whole library as one JSON file, the
+[song bundle](https://github.com/ioanlucut/bes-propres7-migrator/blob/34c8443f66bd4f6a7ffa344a2ea41f592a15486f/docs/deploy-command.md#song-bundle)
+that the converter's `deploy` command reads. No workflow uses it yet: the deploy
+and the preview still read `verified/` directly.
+
+```sh
+npm run export:propresenter -- --output "$(mktemp -d)/bundle.json"
+```
+
+- `--output` is required. It must be an absolute path to a file that does not
+  exist yet, in an existing folder outside this repository, so the result of an
+  earlier run is never mistaken for a new one.
+- It always reads all of `verified/`, even when `VERIFIED_DIR` names another
+  folder, because the converter treats a song missing from the bundle as
+  removed.
+- It checks every song first and lists all problems. The file appears only when
+  the whole library is valid; otherwise the exit code is `1` and nothing is
+  written.
+
+It rejects what `verify` and the first step of the
+[ProPresenter preview](#propresenter-preview) reject, and also what the
+converter does not accept: an `id` that is not a short UUID, a hash of only
+zeros, file names that differ only in case or Unicode composition, and `{`, `}`
+or a digit right after a letter with diacritics or a quote in the lyrics.
+
+Songs, sections and sequences keep their order, split sections such as `v1.1`
+stay separate, and the text, `id` and `contentHash` are written as they are in
+the song file. Nothing is generated or corrected; `npm run meta:ci` does that.
+
+### Presentation settings
+
+[`deploy/propresenter.json`](../deploy/propresenter.json) holds how BES songs
+look and are labelled: arrangement name, CCLI details, font, slide size,
+category and the macro of the first slide. It repeats the settings in the
+converter's `runner.ts`, which the deploy still uses, so until the deploy reads
+this file, change both. The converter documents
+[every field](https://github.com/ioanlucut/bes-propres7-migrator/blob/34c8443f66bd4f6a7ffa344a2ea41f592a15486f/docs/deploy-command.md#presentation-config).
+
+- `"current"` and `{year}` become the year of the run in the time zone `TZ`,
+  which must be `Europe/Bucharest`.
+- `fontConfig` does not change the header of the slide text (RTF). The converter
+  fixes that to `CMGSans-BoldCAPS`, 60 pt, bold and white, although the
+  configured font is `CMGSans-BoldCnCAPS`, 58 pt.
+- The file holds no credentials and no paths.
+
+To convert the library without Google Drive, use a converter checkout that has
+the `deploy` command, which the [pinned commit](#the-converter-version) does not
+have yet:
+
+```sh
+bundle="$(mktemp -d)/bundle.json"
+config="$PWD/deploy/propresenter.json"
+npm run export:propresenter -- --output "$bundle"
+(cd "$migrator" && TZ=Europe/Bucharest npm run deploy -- \
+  --input "$bundle" --config "$config" --out-dir "$(mktemp -d)" --target local)
+```
 
 ## Workflows
 
