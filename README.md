@@ -176,6 +176,7 @@ npm run songbook:dist   # writes LaTeX/songbook/bes-songbook.pdf
 | `candidates/`                 | Imported or proposed songs waiting for review; not checked by CI                  |
 | `src/`                        | Parser, printer, validators, reprocessors and the lead-sheet converter            |
 | `bin/`                        | Command-line validators and reprocessors behind the `npm run` scripts             |
+| `deploy/`                     | ProPresenter settings for the bundle written by `npm run export:propresenter`     |
 | `LaTeX/`                      | Songbook template and converter, and the code of conduct document                 |
 | `import-songs-temp-runners/`  | Resurse Creștine import lists and scripts                                         |
 | `skills/bes-song-leadsheets/` | Instructions for AI agents that author songs and lead sheets                      |

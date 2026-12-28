@@ -37,7 +37,7 @@ const startsWithTitle = (content: string) =>
  * Reads the ID and hash written in the song. `parse` cannot be used for this:
  * it generates a missing ID and replaces the hash with that of its input.
  */
-const getCommittedMeta = (content: string) => {
+export const getCommittedMeta = (content: string) => {
   const [, title] = getSongInSectionTuples(content);
 
   return getMetaSectionsFromTitle(
@@ -45,7 +45,7 @@ const getCommittedMeta = (content: string) => {
   );
 };
 
-const hasId = ({ id }: Record<SongMeta, string>) =>
+export const hasId = ({ id }: Record<SongMeta, string>) =>
   Boolean(id) && id !== UNSET_META;
 
 const getSongMetadataProblems = ({ content, fileName }: SongFile) => {

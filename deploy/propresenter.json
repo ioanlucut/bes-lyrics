@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "arrangementName": "BES",
+  "ccliSettings": {
+    "publisher": "Biserica Emanuel Sibiu",
+    "author": "Echipa Versuri",
+    "copyrightYear": "current",
+    "album": "Biserica Emanuel Sibiu {year}",
+    "songNumber": 0
+  },
+  "fontConfig": {
+    "name": "CMGSans-BoldCnCAPS",
+    "size": 58,
+    "bold": true,
+    "family": "CMG Sans Cn CAPS",
+    "face": "Bold"
+  },
+  "graphicSize": { "width": 1920, "height": 1080 },
+  "presentationCategory": "Worship Songs ~ BES {year}",
+  "refMacroId": "3ffd01b7-104f-499f-aac9-a13135006d0e",
+  "refMacroName": "Songs"
+}
