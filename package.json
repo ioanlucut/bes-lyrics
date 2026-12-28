@@ -55,6 +55,7 @@
     "verify:uniqueness-of-ids": "tsx ./bin/lyricsIdUniquenessValidator.ts",
     "verify:uniqueness-of-filenames": "tsx ./bin/lyricsFileNameUniquenessValidator.ts",
     "verify:leadsheets": "tsx ./bin/leadsheetSyncValidator.ts",
+    "verify:propresenter": "tsx ./bin/proPresenterPreviewValidator.ts",
     "verify:similarity": "tsx ./bin/lyricsSimilarityValidator.ts",
     "verify:similarity:mv": "tsx ./bin/lyricsSimilarityValidator.ts --overwrite",
     "verify:similarity:rm": "tsx ./bin/lyricsSimilarityValidator.ts --removeDuplicates",

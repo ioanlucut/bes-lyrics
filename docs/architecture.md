@@ -55,6 +55,9 @@ hashes.
 These checks cover `verified/` and `leadsheets/`. `candidates/` is not checked
 on CI.
 
+`npm run verify:propresenter` is advisory; see
+[ProPresenter preview](#propresenter-preview).
+
 Some checks run only on demand, because they need judgement:
 
 | Script               | Reports                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -93,16 +96,62 @@ approving it under the pull request's checks runs `Build` and `AutoUpdateMeta`
 on that commit too. Pull the bot's commit before pushing more changes to the
 same branch.
 
+## ProPresenter preview
+
+`propresenter_preview.yml` converts the whole library on every pull request with
+the same converter commit as the deploy, so a song that would break the deploy
+shows up before the merge. It is a separate workflow and must not become a
+required check: it stops neither `Build` nor the metadata bot. It works for
+forks, because it uses no secrets, never connects to Google Drive and uploads
+nothing.
+
+`npm run verify:propresenter` does the work, in two steps:
+
+1. It checks the committed title metadata of each song. The `id` must be present
+   and unique, and `contentHash` must equal the hash `src/songPrinter.ts`
+   computes, because the deploy finds changed songs by these two values. A song
+   the bot has not processed yet therefore fails; wait for the bot's commit and
+   approve its run, or run `npm run meta:ci` yourself.
+2. It runs the converter's `convert:local` into a new temporary folder, which it
+   deletes afterwards. The converter must succeed and write one timestamped
+   folder with one non-empty `.pro` per song, no other files, and a
+   `manifest.json` listing each song once with its file name, `id` and
+   `contentHash`.
+
+It does not compare the contents of the `.pro` files.
+
+To run it locally, check out the converter at the pinned commit in an empty
+directory, then pass that directory (the default is `../bes-propres7-migrator`):
+
+```sh
+migrator="$(mktemp -d)"
+git clone https://github.com/ioanlucut/bes-propres7-migrator.git "$migrator"
+git -C "$migrator" checkout ebe53cf9df08ae9d1b7fb285724a6becbf456340
+(cd "$migrator" && npm ci)
+npm run verify:propresenter -- "$migrator"
+```
+
+### The converter version
+
+`deploy_to_gdrive.yml` and `propresenter_preview.yml` pin the converter to
+`ebe53cf9df08ae9d1b7fb285724a6becbf456340`, the commit deployed successfully by
+[run 51930297678](https://github.com/ioanlucut/bes-lyrics/actions/runs/51930297678).
+Changes to the converter's `main` reach production only when the pin moves. Move
+`ref` in both workflows and the commit in this section in one pull request;
+`src/workflows.spec.ts` fails when they differ. To roll back, restore the
+previous commit in the same places.
+
 ## Workflows
 
-| Workflow                                                                        | Trigger                                                                                                                                                        | What it does                                                                                                                                                                                                                                        |
-| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`ci.yml`](../.github/workflows/ci.yml)                                         | Pull request                                                                                                                                                   | `Build` on the pull request merged into `main`, then `AutoUpdateMeta` on its branch. `AutoUpdateMeta` skips pull requests from forks, which the workflow token cannot push to.                                                                      |
-| [`deploy_to_gdrive.yml`](../.github/workflows/deploy_to_gdrive.yml)             | Push to `main` touching `verified/**`, or manual run                                                                                                           | Checks out [`bes-propres7-migrator`](https://github.com/ioanlucut/bes-propres7-migrator) and runs `convert:remote`, which builds `.pro` files and uploads new, changed or renamed songs to Google Drive. The manual run can force a full re-deploy. |
-| [`latex_songbook_release.yml`](../.github/workflows/latex_songbook_release.yml) | Push to `main` touching the same paths as `songbook_build.yml`                                                                                                 | Builds the PDF with `songbook_build.yml`, publishes it as a `BES_Songbook_<date>` release and uploads it to Google Drive.                                                                                                                           |
-| [`songbook_build.yml`](../.github/workflows/songbook_build.yml)                 | Pull request touching the worship lead sheets, `LaTeX/songbook/**`, the converter, parser or chord code, or the songbook workflows; also called by the release | Converts the lead sheets to LaTeX, compiles the PDF with XeLaTeX and keeps it as the `bes-songbook` artifact for 14 days, so a pull request shows whether the songbook still compiles before it merges.                                             |
-| [`latex_conduct_release.yml`](../.github/workflows/latex_conduct_release.yml)   | Push to `main` touching `LaTeX/conduct/**`                                                                                                                     | Compiles the projection team's code of conduct and publishes it the same way.                                                                                                                                                                       |
-| [`claude.yml`](../.github/workflows/claude.yml)                                 | A comment mentioning `@claude`                                                                                                                                 | Runs a Claude review or task on the issue or pull request.                                                                                                                                                                                          |
+| Workflow                                                                        | Trigger                                                                                                                                                        | What it does                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`ci.yml`](../.github/workflows/ci.yml)                                         | Pull request                                                                                                                                                   | `Build` on the pull request merged into `main`, then `AutoUpdateMeta` on its branch. `AutoUpdateMeta` skips pull requests from forks, which the workflow token cannot push to.                                                                                                                   |
+| [`propresenter_preview.yml`](../.github/workflows/propresenter_preview.yml)     | Pull request                                                                                                                                                   | Advisory: converts every song with the deploy's converter and checks the result; see [ProPresenter preview](#propresenter-preview).                                                                                                                                                              |
+| [`deploy_to_gdrive.yml`](../.github/workflows/deploy_to_gdrive.yml)             | Push to `main` touching `verified/**`, or manual run                                                                                                           | Checks out [`bes-propres7-migrator`](https://github.com/ioanlucut/bes-propres7-migrator) at a [pinned commit](#the-converter-version) and runs `convert:remote`, which builds `.pro` files and uploads new, changed or renamed songs to Google Drive. The manual run can force a full re-deploy. |
+| [`latex_songbook_release.yml`](../.github/workflows/latex_songbook_release.yml) | Push to `main` touching the same paths as `songbook_build.yml`                                                                                                 | Builds the PDF with `songbook_build.yml`, publishes it as a `BES_Songbook_<date>` release and uploads it to Google Drive.                                                                                                                                                                        |
+| [`songbook_build.yml`](../.github/workflows/songbook_build.yml)                 | Pull request touching the worship lead sheets, `LaTeX/songbook/**`, the converter, parser or chord code, or the songbook workflows; also called by the release | Converts the lead sheets to LaTeX, compiles the PDF with XeLaTeX and keeps it as the `bes-songbook` artifact for 14 days, so a pull request shows whether the songbook still compiles before it merges.                                                                                          |
+| [`latex_conduct_release.yml`](../.github/workflows/latex_conduct_release.yml)   | Push to `main` touching `LaTeX/conduct/**`                                                                                                                     | Compiles the projection team's code of conduct and publishes it the same way.                                                                                                                                                                                                                    |
+| [`claude.yml`](../.github/workflows/claude.yml)                                 | A comment mentioning `@claude`                                                                                                                                 | Runs a Claude review or task on the issue or pull request.                                                                                                                                                                                                                                       |
 
 Every workflow declares the permissions it needs, and the repository's default
 workflow token is read-only. Actions are pinned to commit SHAs.
