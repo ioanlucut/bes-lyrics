@@ -69,6 +69,12 @@ describe('bundleFile', () => {
       },
     );
 
+    it('rejects a path that ends like a folder', () => {
+      expect(() =>
+        resolveNewOutputPath(`${outputPath}/`, repositoryDir),
+      ).toThrow('--output must name a file, not a folder.');
+    });
+
     it('rejects a missing folder', () => {
       expect(() =>
         resolveNewOutputPath(path.join(tempDir, 'no', 'b.json'), repositoryDir),
