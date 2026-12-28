@@ -4,7 +4,9 @@ import os from 'os';
 import path from 'path';
 import {
   getConversionProblems,
+  getLogExcerpt,
   getMetadataProblems,
+  toSafeLogLine,
 } from './proPresenterPreview.js';
 import { parse } from './songParser.js';
 import { print } from './songPrinter.js';
@@ -115,6 +117,22 @@ describe('proPresenterPreview', () => {
       ]);
     });
 
+    it('does not read metadata from text outside a title section', () => {
+      const content = FIRST_SONG.content.replace('[title]\n', '');
+
+      expect(
+        getMetadataProblems([{ ...FIRST_SONG, content }, FIRST_SONG]),
+      ).toEqual(['Întâi.txt: the song does not start with `[title]`.']);
+    });
+
+    it('rejects a title section without content', () => {
+      expect(
+        getMetadataProblems([{ ...FIRST_SONG, content: '[title]' }]),
+      ).toEqual([
+        expect.stringMatching(/^Întâi\.txt: the song cannot be read: /),
+      ]);
+    });
+
     it('reports a shared ID together with other metadata problems', () => {
       expect(
         getMetadataProblems([
@@ -123,8 +141,7 @@ describe('proPresenterPreview', () => {
           { ...FIRST_SONG, content: '', fileName: 'Empty.txt' },
         ]),
       ).toEqual([
-        'Empty.txt: the `id` is missing.',
-        'Empty.txt: the `contentHash` is missing or is not 6 hexadecimal digits.',
+        'Empty.txt: the song does not start with `[title]`.',
         'The `id` "id1" is used by: Întâi.txt, Second.txt.',
       ]);
     });
@@ -168,6 +185,29 @@ describe('proPresenterPreview', () => {
       ]);
     });
 
+    it('rejects a file in place of the run folder', () => {
+      fs.writeFileSync(path.join(tempDir, RUN_DIR), '');
+
+      expect(getConversionProblems(SONGS, tempDir)).toEqual([
+        `Expected one timestamped folder in the output, found: ${RUN_DIR}.`,
+      ]);
+    });
+
+    it('rejects a complete run in a folder without a timestamp', () => {
+      writeOutput(
+        undefined,
+        JSON.stringify({
+          updatedOn: 'latest',
+          inventory: [FIRST_ENTRY, SECOND_ENTRY],
+        }),
+      );
+      fs.renameSync(path.join(tempDir, RUN_DIR), path.join(tempDir, 'latest'));
+
+      expect(getConversionProblems(SONGS, tempDir)).toEqual([
+        'Expected one timestamped folder in the output, found: latest.',
+      ]);
+    });
+
     it('rejects anything next to the run folder', () => {
       writeOutput();
       fs.mkdirSync(path.join(tempDir, '2026-12-28-10:30:01'));
@@ -184,6 +224,16 @@ describe('proPresenterPreview', () => {
         'Întâi.pro: the presentation is empty.',
         'Second.pro: the presentation is missing.',
         'Extra.pro: no song produces this file.',
+      ]);
+    });
+
+    // A lookup by path would find `second.pro` on macOS and Windows.
+    it('rejects a presentation whose name differs only in case', () => {
+      writeOutput({ 'Întâi.pro': 'pro', 'second.pro': 'pro' });
+
+      expect(getConversionProblems(SONGS, tempDir)).toEqual([
+        'Second.pro: the presentation is missing.',
+        'second.pro: no song produces this file.',
       ]);
     });
 
@@ -268,6 +318,55 @@ describe('proPresenterPreview', () => {
     });
   });
 
+  describe('getLogExcerpt', () => {
+    const LYRIC = 'Un vers destul de lung';
+    const song = withContent(SECOND_SONG, '\nText\n', `\n${LYRIC}\nDa\n`);
+
+    it('keeps the last lines and says that earlier ones were left out', () => {
+      const log = Array.from({ length: 50 }, (_, index) => `line ${index}`);
+      const excerpt = getLogExcerpt(log.join('\n'), [song]);
+
+      expect(excerpt).toHaveLength(41);
+      expect(excerpt[0]).toBe('(earlier output left out)');
+      expect(excerpt[1]).toBe('line 10');
+      expect(excerpt.at(-1)).toBe('line 49');
+    });
+
+    it('shortens long lines and drops blank ones', () => {
+      expect(getLogExcerpt(`\n \n${'a'.repeat(400)}\n`, [song])).toEqual([
+        `${'a'.repeat(300)}...`,
+      ]);
+    });
+
+    it.each([
+      ['a lyrics line', LYRIC],
+      ['a short lyrics line', '  Da'],
+      ['lyrics inside other text', `{"content":"${LYRIC}\\nDa"}`],
+    ])('hides %s', (_, line) => {
+      expect(getLogExcerpt(line, [song])).toEqual(['(lyrics hidden)']);
+    });
+
+    it('keeps file names that repeat a lyrics line, and section markers', () => {
+      const line = `Failed at "/out/${LYRIC} - Ana.pro": [v1]`;
+
+      expect(
+        getLogExcerpt(`${line}\n[v1]`, [
+          { ...song, fileName: `${LYRIC} - Ana.txt` },
+        ]),
+      ).toEqual([line, '[v1]']);
+    });
+  });
+
+  describe('toSafeLogLine', () => {
+    it.each([
+      ['colors', '\u001b[31mBroken\u001b[39m', 'Broken'],
+      ['line breaks', 'a\r\n::error::b', 'a  ::error::b'],
+      ['old-style workflow commands', 'a ##[error]b', 'a ## [error]b'],
+    ])('neutralizes %s', (_, line, expected) => {
+      expect(toSafeLogLine(line)).toBe(expected);
+    });
+  });
+
   // Runs the real command against a stand-in converter.
   describe('verify:propresenter', () => {
     const WRITE_OUTPUT = `
@@ -286,6 +385,30 @@ describe('proPresenterPreview', () => {
       })}');
     `;
 
+    const runValidator = (migratorDir: string, sourceDir: string) => {
+      const { status, stdout, stderr } = spawnSync(
+        process.execPath,
+        ['--import', 'tsx', 'bin/proPresenterPreviewValidator.ts', migratorDir],
+        {
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            ANY_TOKEN: 'any-token-value',
+            CONNECT_TO_G_DRIVE: 'true',
+            TMPDIR: tempDir,
+            VERIFIED_DIR: sourceDir,
+          },
+        },
+      );
+
+      return { status, output: stdout + stderr };
+    };
+
+    const getLeftovers = () =>
+      fs
+        .readdirSync(tempDir)
+        .filter((name) => name.startsWith('bes-propresenter-'));
+
     const runCommand = (converter: string, song = SECOND_SONG) => {
       const sourceDir = path.join(tempDir, 'verified');
       const migratorDir = path.join(tempDir, 'migrator');
@@ -299,24 +422,13 @@ describe('proPresenterPreview', () => {
         JSON.stringify({ scripts: { 'convert:local': 'node convert.cjs' } }),
       );
 
-      const { status, stdout, stderr } = spawnSync(
-        process.execPath,
-        ['--import', 'tsx', 'bin/proPresenterPreviewValidator.ts', migratorDir],
-        {
-          encoding: 'utf8',
-          env: {
-            ...process.env,
-            CONNECT_TO_G_DRIVE: 'true',
-            VERIFIED_DIR: sourceDir,
-          },
-        },
-      );
-
-      return { status, output: stdout + stderr, migratorDir };
+      return { ...runValidator(migratorDir, sourceDir), migratorDir };
     };
 
     it('passes on a complete conversion and removes its output', () => {
-      const { status, output, migratorDir } = runCommand(WRITE_OUTPUT);
+      const { status, output, migratorDir } = runCommand(
+        `${WRITE_OUTPUT} console.log('Routine progress');`,
+      );
       const outDir = fs.readFileSync(
         path.join(migratorDir, 'out-dir.txt'),
         'utf8',
@@ -324,7 +436,47 @@ describe('proPresenterPreview', () => {
 
       expect(output).toContain('All 1 songs');
       expect(status).toBe(0);
+      expect(output).not.toContain('Routine progress');
       expect(fs.existsSync(outDir)).toBe(false);
+      expect(getLeftovers()).toEqual([]);
+    });
+
+    it('shows a bounded, inert end of both logs when the converter fails', () => {
+      const { status, output } = runCommand(`
+        const fs = require('fs');
+        // More than the default \`maxBuffer\` of a captured child process.
+        fs.writeSync(1, 'Routine progress\\n'.repeat(100000));
+        fs.writeSync(1, '::error::Reason on stdout\\n##[group]Old command\\n');
+        fs.writeSync(1, 'token: ' + process.env.ANY_TOKEN + '\\n');
+        fs.writeSync(2, '::warning::Reason on stderr\\n');
+        process.exitCode = 4;
+      `);
+      const lines = output.split('\n').map((line) => line.trim());
+
+      expect(status).toBe(1);
+      expect(output).toContain('The converter failed (exit code 4).');
+      expect(output).toContain('Reason on stdout');
+      expect(output).toContain('Reason on stderr');
+      expect(output).toContain('token: undefined');
+      expect(output.length).toBeLessThan(10_000);
+      expect(lines.filter((line) => line.startsWith('::'))).toEqual([]);
+      expect(output).not.toContain('##[');
+      expect(getLeftovers()).toEqual([]);
+    });
+
+    it('names a missing converter before it reads the songs', () => {
+      const migratorDir = path.join(tempDir, 'missing');
+      const { status, output } = runValidator(
+        migratorDir,
+        path.join(tempDir, 'no-songs'),
+      );
+
+      expect(status).toBe(1);
+      expect(output).toContain(
+        `There is no converter in "${migratorDir}": package.json is missing.`,
+      );
+      expect(output).toContain('docs/architecture.md');
+      expect(output).not.toContain('VERIFIED_DIR');
     });
 
     it('fails when the converter fails after writing complete output', () => {

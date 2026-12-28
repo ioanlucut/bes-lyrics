@@ -1,9 +1,11 @@
 import fs from 'fs';
 import { countBy, groupBy, isEqual } from 'lodash-es';
 import path from 'path';
+import { stripVTControlCharacters } from 'util';
 import {
   COMMA,
   EMPTY_STRING,
+  NEW_LINE,
   SPACE_CHAR,
   TXT_EXTENSION,
   UNSET_META,
@@ -16,27 +18,41 @@ import { SongFile, SongMeta, SongSection } from './types.js';
 const CONTENT_HASH = /^[0-9a-f]{6}$/;
 const MANIFEST_FILE_NAME = 'manifest.json';
 const PRO_EXTENSION = '.pro';
+const RUN_DIR_NAME = /^\d{4}-\d{2}-\d{2}-\d{2}:\d{2}:\d{2}$/;
 const NO_SONGS_PROBLEM = 'There are no songs to check.';
+
+const LOG_LINES = 40;
+const LOG_LINE_LENGTH = 300;
+// Shorter lyrics lines, such as "Da", also occur inside unrelated words.
+const MIN_LYRICS_LENGTH_INSIDE_LINE = 8;
 
 type ManifestEntry = { contentHash: string; fileName: string; id: string };
 
 const joinNames = (names: string[]) => names.join(`${COMMA}${SPACE_CHAR}`);
+
+const startsWithTitle = (content: string) =>
+  getSongInSectionTuples(content)[0] === SongSection.TITLE;
 
 /**
  * Reads the ID and hash written in the song. `parse` cannot be used for this:
  * it generates a missing ID and replaces the hash with that of its input.
  */
 const getCommittedMeta = (content: string) => {
-  const sectionTuples = getSongInSectionTuples(content);
-  const title = sectionTuples[sectionTuples.indexOf(SongSection.TITLE) + 1];
+  const [, title] = getSongInSectionTuples(content);
 
-  return getMetaSectionsFromTitle(title ?? EMPTY_STRING);
+  return getMetaSectionsFromTitle(
+    startsWithTitle(content) && title ? title : EMPTY_STRING,
+  );
 };
 
 const hasId = ({ id }: Record<SongMeta, string>) =>
   Boolean(id) && id !== UNSET_META;
 
 const getSongMetadataProblems = ({ content, fileName }: SongFile) => {
+  if (!startsWithTitle(content)) {
+    return [`${fileName}: the song does not start with \`[title]\`.`];
+  }
+
   let canonicalHash: string;
 
   try {
@@ -101,10 +117,14 @@ const getPresentationProblems = (songs: SongFile[], runDir: string) => {
     ({ fileName }) =>
       `${path.basename(fileName, TXT_EXTENSION)}${PRO_EXTENSION}`,
   );
-  const outputFileNames = fs
-    .readdirSync(runDir)
-    .filter((fileName) => fileName !== MANIFEST_FILE_NAME)
-    .sort();
+  // Looked up by listed name: a path also matches a name in another case on
+  // macOS and Windows.
+  const outputEntries = new Map(
+    fs
+      .readdirSync(runDir, { withFileTypes: true })
+      .filter(({ name }) => name !== MANIFEST_FILE_NAME)
+      .map((entry) => [entry.name, entry]),
+  );
 
   return [
     ...Object.entries(songCounts).flatMap(([proFileName, songCount]) => {
@@ -112,17 +132,16 @@ const getPresentationProblems = (songs: SongFile[], runDir: string) => {
         return [`${proFileName}: ${songCount} songs produce this file.`];
       }
 
-      const stats = fs.statSync(path.join(runDir, proFileName), {
-        throwIfNoEntry: false,
-      });
-
-      if (!stats?.isFile()) {
+      if (!outputEntries.get(proFileName)?.isFile()) {
         return [`${proFileName}: the presentation is missing.`];
       }
 
-      return stats.size ? [] : [`${proFileName}: the presentation is empty.`];
+      return fs.statSync(path.join(runDir, proFileName)).size
+        ? []
+        : [`${proFileName}: the presentation is empty.`];
     }),
-    ...outputFileNames
+    ...Array.from(outputEntries.keys())
+      .sort()
       .filter((fileName) => !Object.hasOwn(songCounts, fileName))
       .map((fileName) => `${fileName}: no song produces this file.`),
   ];
@@ -185,18 +204,86 @@ export const getConversionProblems = (songs: SongFile[], outDir: string) => {
     return [NO_SONGS_PROBLEM];
   }
 
-  const outputNames = fs.readdirSync(outDir).sort();
+  const outputEntries = fs.readdirSync(outDir, { withFileTypes: true });
+  const [runEntry] = outputEntries;
 
-  if (outputNames.length !== 1) {
+  if (
+    outputEntries.length !== 1 ||
+    !runEntry.isDirectory() ||
+    !RUN_DIR_NAME.test(runEntry.name)
+  ) {
+    const outputNames = outputEntries.map(({ name }) => name).sort();
+
     return [
       `Expected one timestamped folder in the output, found: ${joinNames(outputNames) || 'nothing'}.`,
     ];
   }
 
-  const runDir = path.join(outDir, outputNames[0]);
+  const runDir = path.join(outDir, runEntry.name);
 
   return [
     ...getPresentationProblems(songs, runDir),
     ...getManifestProblems(songs, runDir),
+  ];
+};
+
+/**
+ * Makes a line safe for a GitHub Actions log: without control characters it
+ * stays one line, and `##[` would be read as a command anywhere in it. The
+ * caller adds a prefix, because `::` is a command at the start of a line.
+ */
+export const toSafeLogLine = (line: string) =>
+  stripVTControlCharacters(line)
+    .replace(/\p{Cc}/gu, SPACE_CHAR)
+    .replaceAll('##[', '## [');
+
+const createLyricsMatcher = (songs: SongFile[]) => {
+  const lyrics = new Set(
+    songs
+      .flatMap(({ content }) => content.split(NEW_LINE))
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('[')),
+  );
+  const longLyrics = Array.from(lyrics).filter(
+    (line) => line.length >= MIN_LYRICS_LENGTH_INSIDE_LINE,
+  );
+  // File names often repeat the first lyrics line, and errors need them.
+  const fileNames = songs.flatMap(({ fileName }) => [
+    fileName,
+    `${path.basename(fileName, TXT_EXTENSION)}${PRO_EXTENSION}`,
+  ]);
+
+  return (line: string) => {
+    const lineWithoutFileNames = fileNames.reduce(
+      (text, fileName) => text.replaceAll(fileName, EMPTY_STRING),
+      line,
+    );
+
+    return (
+      lyrics.has(line.trim()) ||
+      longLyrics.some((lyricsLine) => lineWithoutFileNames.includes(lyricsLine))
+    );
+  };
+};
+
+/** The bounded end of a converter log; hides lines with a full lyrics line. */
+export const getLogExcerpt = (log: string, songs: SongFile[]) => {
+  const hasLyrics = createLyricsMatcher(songs);
+  const lines = log.split(NEW_LINE).filter((line) => line.trim());
+
+  return [
+    ...(lines.length > LOG_LINES ? ['(earlier output left out)'] : []),
+    ...lines
+      .slice(-LOG_LINES)
+      .map(toSafeLogLine)
+      .map((line) => {
+        if (hasLyrics(line)) {
+          return '(lyrics hidden)';
+        }
+
+        return line.length > LOG_LINE_LENGTH
+          ? `${line.slice(0, LOG_LINE_LENGTH)}...`
+          : line;
+      }),
   ];
 };

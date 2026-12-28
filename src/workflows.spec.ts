@@ -31,11 +31,22 @@ describe('workflows', () => {
     expect(getMigratorRefs(readWorkflow(PREVIEW_WORKFLOW))).toEqual([
       deployRef,
     ]);
-    expect(
-      fs
-        .readFileSync('docs/architecture.md', 'utf8')
-        .match(/\b[0-9a-f]{40}\b/g),
-    ).toEqual([deployRef, deployRef]);
+  });
+
+  // Only the current pin and the checkout example: the document also names
+  // the first pin, which stays when the converter moves on.
+  it.each([
+    ['the current pin', /^Current pin: `(.+)`$/gm],
+    ['the checkout example', /^git -C "\$migrator" checkout (.+)$/gm],
+  ])('documents the deployed converter commit in %s', (_, pattern) => {
+    const documentedRefs = Array.from(
+      fs.readFileSync('docs/architecture.md', 'utf8').matchAll(pattern),
+      ([, ref]) => ref,
+    );
+
+    expect(documentedRefs).toEqual(
+      getMigratorRefs(readWorkflow(DEPLOY_WORKFLOW)),
+    );
   });
 
   describe('ProPresenter preview', () => {

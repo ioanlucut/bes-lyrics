@@ -116,7 +116,8 @@ nothing.
    deletes afterwards. The converter must succeed and write one timestamped
    folder with one non-empty `.pro` per song, no other files, and a
    `manifest.json` listing each song once with its file name, `id` and
-   `contentHash`.
+   `contentHash`. If the converter fails, the command prints the end of its
+   output and hides lines that contain a line of lyrics.
 
 It does not compare the contents of the `.pro` files.
 
@@ -133,13 +134,26 @@ npm run verify:propresenter -- "$migrator"
 
 ### The converter version
 
-`deploy_to_gdrive.yml` and `propresenter_preview.yml` pin the converter to
-`ebe53cf9df08ae9d1b7fb285724a6becbf456340`, the commit deployed successfully by
-[run 51930297678](https://github.com/ioanlucut/bes-lyrics/actions/runs/51930297678).
-Changes to the converter's `main` reach production only when the pin moves. Move
-`ref` in both workflows and the commit in this section in one pull request;
-`src/workflows.spec.ts` fails when they differ. To roll back, restore the
-previous commit in the same places.
+`deploy_to_gdrive.yml` and `propresenter_preview.yml` use the same converter
+commit, so changes to the converter's `main` reach production only when the pin
+moves.
+
+Current pin: `ebe53cf9df08ae9d1b7fb285724a6becbf456340`
+
+To move it, change these four places in one pull request;
+`src/workflows.spec.ts` fails when they differ:
+
+- `ref` in `deploy_to_gdrive.yml`;
+- `ref` in `propresenter_preview.yml`;
+- the current pin above;
+- the `git checkout` command in [ProPresenter preview](#propresenter-preview).
+
+To roll back, restore the previous commit in the same places.
+
+The first pin, which stays recorded here when the current one moves, was
+`ebe53cf9df08ae9d1b7fb285724a6becbf456340`: the log of
+[deploy run 51930297678](https://github.com/ioanlucut/bes-lyrics/actions/runs/51930297678)
+shows that this commit was checked out and deployed successfully.
 
 ## Workflows
 
