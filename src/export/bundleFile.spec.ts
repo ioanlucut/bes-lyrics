@@ -5,8 +5,8 @@ import path from 'path';
 import { parse } from '../songParser.js';
 import { print } from '../songPrinter.js';
 import {
-  assertNewOutputPath,
   getUnexpectedFiles,
+  resolveNewOutputPath,
   writeNewFile,
 } from './bundleFile.js';
 
@@ -23,7 +23,9 @@ describe('bundleFile', () => {
   let outputPath: string;
 
   beforeEach(() => {
-    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bes-export-spec-'));
+    tempDir = fs.realpathSync.native(
+      fs.mkdtempSync(path.join(os.tmpdir(), 'bes-export-spec-')),
+    );
     repositoryDir = path.join(tempDir, 'repository');
     verifiedDir = path.join(repositoryDir, 'verified');
     outputPath = path.join(tempDir, 'out', 'bundle.json');
@@ -35,11 +37,18 @@ describe('bundleFile', () => {
     fs.rmSync(tempDir, { recursive: true, force: true });
   });
 
-  describe('assertNewOutputPath', () => {
+  describe('resolveNewOutputPath', () => {
     it('accepts a new file outside the repository', () => {
-      expect(() =>
-        assertNewOutputPath(outputPath, repositoryDir),
-      ).not.toThrow();
+      expect(resolveNewOutputPath(outputPath, repositoryDir)).toBe(outputPath);
+    });
+
+    it('returns the path without links', () => {
+      const link = path.join(tempDir, 'link');
+      fs.symlinkSync(path.dirname(outputPath), link);
+
+      expect(
+        resolveNewOutputPath(path.join(link, 'bundle.json'), repositoryDir),
+      ).toBe(outputPath);
     });
 
     it('accepts a sibling folder whose name starts like the repository', () => {
@@ -47,14 +56,14 @@ describe('bundleFile', () => {
       fs.mkdirSync(sibling);
 
       expect(() =>
-        assertNewOutputPath(path.join(sibling, 'bundle.json'), repositoryDir),
+        resolveNewOutputPath(path.join(sibling, 'bundle.json'), repositoryDir),
       ).not.toThrow();
     });
 
     it.each([undefined, '', 'bundle.json', '../bundle.json'])(
       'rejects %p, which is not an absolute path',
       (relativePath) => {
-        expect(() => assertNewOutputPath(relativePath, repositoryDir)).toThrow(
+        expect(() => resolveNewOutputPath(relativePath, repositoryDir)).toThrow(
           'Pass --output with an absolute path.',
         );
       },
@@ -62,7 +71,7 @@ describe('bundleFile', () => {
 
     it('rejects a missing folder', () => {
       expect(() =>
-        assertNewOutputPath(path.join(tempDir, 'no', 'b.json'), repositoryDir),
+        resolveNewOutputPath(path.join(tempDir, 'no', 'b.json'), repositoryDir),
       ).toThrow('The folder of --output does not exist.');
     });
 
@@ -72,7 +81,7 @@ describe('bundleFile', () => {
 
       [repositoryDir, path.join(verifiedDir, 'band'), link].forEach((dir) => {
         expect(() =>
-          assertNewOutputPath(path.join(dir, 'bundle.json'), repositoryDir),
+          resolveNewOutputPath(path.join(dir, 'bundle.json'), repositoryDir),
         ).toThrow('--output must be outside the repository.');
       });
     });
@@ -84,7 +93,7 @@ describe('bundleFile', () => {
       fs.symlinkSync(path.join(tempDir, 'missing'), brokenLink);
 
       [file, path.dirname(outputPath), brokenLink].forEach((existingPath) => {
-        expect(() => assertNewOutputPath(existingPath, repositoryDir)).toThrow(
+        expect(() => resolveNewOutputPath(existingPath, repositoryDir)).toThrow(
           '--output already exists; remove it or choose a new path.',
         );
       });
@@ -124,15 +133,52 @@ describe('bundleFile', () => {
       expect(fs.readFileSync(outputPath, 'utf8')).toBe('other');
       expect(fs.readdirSync(path.dirname(outputPath))).toEqual(['bundle.json']);
     });
+
+    it('keeps a partial file that it did not create', () => {
+      const partialPath = `${outputPath}.${process.pid}.partial`;
+      fs.writeFileSync(partialPath, 'other');
+
+      expect(() => writeNewFile(outputPath, 'content')).toThrow('EEXIST');
+      expect(fs.readFileSync(partialPath, 'utf8')).toBe('other');
+      expect(fs.existsSync(outputPath)).toBe(false);
+    });
+
+    it('closes and removes its partial file when writing fails', () => {
+      const openSync = jest.spyOn(fs, 'openSync');
+      const closeSync = jest.spyOn(fs, 'closeSync');
+      jest.spyOn(fs, 'writeFileSync').mockImplementation(() => {
+        throw new Error('ENOSPC');
+      });
+
+      try {
+        expect(() => writeNewFile(outputPath, 'content')).toThrow('ENOSPC');
+        expect(openSync).toHaveBeenCalledTimes(1);
+        expect(closeSync.mock.calls).toEqual([
+          [openSync.mock.results[0].value],
+        ]);
+      } finally {
+        jest.restoreAllMocks();
+      }
+      expect(fs.readdirSync(path.dirname(outputPath))).toEqual([]);
+    });
   });
 
   // Runs the real command in a copy of the tooling with an invented library,
   // because it accepts no other library than the `verified/` next to it.
   describe('export:propresenter', () => {
-    const runExport = (args = ['--output', outputPath]) => {
+    const runExport = (
+      args = ['--output', outputPath],
+      nodeArgs: string[] = [],
+    ) => {
       const { status, stdout, stderr } = spawnSync(
         process.execPath,
-        ['--import', 'tsx', 'bin/proPresenterBundleExporter.ts', ...args],
+        [
+          '--import',
+          'tsx',
+          ...nodeArgs,
+          'bin/proPresenterBundleExporter.ts',
+          ...args,
+        ],
         {
           cwd: repositoryDir,
           encoding: 'utf8',
@@ -224,6 +270,48 @@ describe('bundleFile', () => {
       expect(status).toBe(1);
       expect(output).toContain('--output already exists');
       expect(fs.readFileSync(outputPath, 'utf8')).toBe('earlier');
+    });
+
+    it('writes to the checked folder when a link to it changes meanwhile', () => {
+      const link = path.join(tempDir, 'link');
+      const preload = path.join(tempDir, 'retarget.mjs');
+      fs.symlinkSync(path.dirname(outputPath), link);
+      // Songs are read after the output path is checked and before writing.
+      fs.writeFileSync(
+        preload,
+        `import fs from 'fs';
+        const { readdir } = fs.promises;
+        fs.promises.readdir = (...args) => {
+          fs.rmSync(${JSON.stringify(link)});
+          fs.symlinkSync(${JSON.stringify(repositoryDir)}, ${JSON.stringify(link)});
+          return readdir(...args);
+        };`,
+      );
+      const { status, output } = runExport(
+        ['--output', path.join(link, 'bundle.json')],
+        ['--import', preload],
+      );
+
+      expect(fs.readlinkSync(link)).toBe(repositoryDir);
+      expect(fs.existsSync(path.join(repositoryDir, 'bundle.json'))).toBe(
+        false,
+      );
+      expect(getOutputFiles()).toEqual(['bundle.json']);
+      expect(output).toContain(`Exported 1 songs to ${outputPath}.`);
+      expect(status).toBe(0);
+    });
+
+    it('rejects a repeated --output and writes neither file', () => {
+      const { status, output } = runExport([
+        '--output',
+        outputPath,
+        '--output',
+        `${outputPath}.other`,
+      ]);
+
+      expect(status).toBe(1);
+      expect(output).toContain('Pass --output only once.');
+      expect(getOutputFiles()).toEqual([]);
     });
 
     it.each([

@@ -178,9 +178,10 @@ npm run export:propresenter -- --output "$(mktemp -d)/bundle.json"
 
 It rejects what `verify` and the first step of the
 [ProPresenter preview](#propresenter-preview) reject, and also what the
-converter does not accept: an `id` that is not a short UUID, a hash of only
-zeros, file names that differ only in case or Unicode composition, and `{`, `}`
-or a digit right after a letter with diacritics or a quote in the lyrics.
+converter does not accept: an `id` or `contentHash` that is repeated or not in
+its own pair of braces, an `id` that is not a short UUID, a hash of only zeros,
+file names that differ only in case or Unicode composition, and `{`, `}` or a
+digit right after a letter with diacritics or a quote in the lyrics.
 
 Songs, sections and sequences keep their order, split sections such as `v1.1`
 stay separate, and the text, `id` and `contentHash` are written as they are in

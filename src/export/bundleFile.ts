@@ -5,12 +5,13 @@ import { DS_STORE_FILE, GIT_KEEP_FILE, TXT_EXTENSION } from '../constants.js';
 /**
  * Checks where the bundle goes: a new file, so an old bundle never passes for
  * the result of a failed run, and not in the repository, where it could be
- * committed.
+ * committed. Returns the path without links, because a link could point
+ * elsewhere by the time the bundle is written.
  */
-export const assertNewOutputPath: (
+export const resolveNewOutputPath = (
   outputPath: string | undefined,
   repositoryDir: string,
-) => asserts outputPath is string = (outputPath, repositoryDir) => {
+) => {
   if (!outputPath || !path.isAbsolute(outputPath)) {
     throw new Error('Pass --output with an absolute path.');
   }
@@ -22,16 +23,22 @@ export const assertNewOutputPath: (
   }
 
   const [realOutputDir, realRepositoryDir] = [outputDir, repositoryDir].map(
-    (dir) => `${fs.realpathSync.native(dir)}${path.sep}`,
+    (dir) => fs.realpathSync.native(dir),
   );
 
-  if (realOutputDir.startsWith(realRepositoryDir)) {
+  if (
+    `${realOutputDir}${path.sep}`.startsWith(`${realRepositoryDir}${path.sep}`)
+  ) {
     throw new Error('--output must be outside the repository.');
   }
 
-  if (fs.lstatSync(outputPath, { throwIfNoEntry: false })) {
+  const realOutputPath = path.join(realOutputDir, path.basename(outputPath));
+
+  if (fs.lstatSync(realOutputPath, { throwIfNoEntry: false })) {
     throw new Error('--output already exists; remove it or choose a new path.');
   }
+
+  return realOutputPath;
 };
 
 /** Files that reading the songs would skip, so the library is incomplete. */
@@ -53,9 +60,15 @@ export const getUnexpectedFiles = (dir: string) =>
  */
 export const writeNewFile = (filePath: string, content: string) => {
   const partialPath = `${filePath}.${process.pid}.partial`;
+  // Before `try`: a file that exists already belongs to someone else.
+  const partialFile = fs.openSync(partialPath, 'wx');
 
   try {
-    fs.writeFileSync(partialPath, content, { flag: 'wx' });
+    try {
+      fs.writeFileSync(partialFile, content);
+    } finally {
+      fs.closeSync(partialFile);
+    }
     fs.linkSync(partialPath, filePath);
   } finally {
     fs.rmSync(partialPath, { force: true });

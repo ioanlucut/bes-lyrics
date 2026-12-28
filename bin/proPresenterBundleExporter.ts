@@ -1,7 +1,6 @@
 import chalk from 'chalk';
 import { parseArgs } from 'util';
 import {
-  assertNewOutputPath,
   createSongBundle,
   ERROR_CODE,
   getSongBundleProblems,
@@ -9,6 +8,7 @@ import {
   getVerifiedDir,
   NEW_LINE,
   readSongFiles,
+  resolveNewOutputPath,
   toSafeLogLine,
   writeNewFile,
 } from '../src/index.js';
@@ -24,12 +24,16 @@ const reportFailure = (reason: string) => {
 };
 
 const runExport = async () => {
-  const { output } = parseArgs({
-    options: { output: { type: 'string' } },
+  // `multiple` makes a repeated flag visible instead of keeping the last one.
+  const { output: outputs = [] } = parseArgs({
+    options: { output: { type: 'string', multiple: true } },
   }).values;
 
-  assertNewOutputPath(output, process.cwd());
+  if (outputs.length > 1) {
+    throw new Error('Pass --output only once.');
+  }
 
+  const outputPath = resolveNewOutputPath(outputs[0], process.cwd());
   const dir = getVerifiedDir({ VERIFIED_DIR: LIBRARY_DIR });
   const songs = await readSongFiles(dir);
   const problems = [
@@ -47,10 +51,10 @@ const runExport = async () => {
   }
 
   writeNewFile(
-    output,
+    outputPath,
     `${JSON.stringify(createSongBundle(songs), null, 2)}${NEW_LINE}`,
   );
-  console.log(`Exported ${songs.length} songs to ${output}.`);
+  console.log(`Exported ${songs.length} songs to ${outputPath}.`);
 };
 
 try {

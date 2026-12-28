@@ -1,6 +1,6 @@
 import { uniq } from 'lodash-es';
 import path from 'path';
-import { NEW_LINE } from '../constants.js';
+import { EMPTY_STRING, NEW_LINE } from '../constants.js';
 import { getCharWithoutMarkup, getSongInSectionTuples } from '../core.js';
 import { findDuplicateBasenames } from '../lyricsFileNameReprocessor.js';
 import {
@@ -24,6 +24,12 @@ const FILE_NAME = /^(?![.\s])[^/\\:\p{C}\p{Zl}\p{Zp}]*[^/\\:\p{C}\s]\.txt$/u;
 const MAX_FILE_NAME_BYTES = 255;
 const UNSUPPORTED_TEXT =
   /[^\n -~ÂâĂăÎîȘșȚț”„’‘]|[ÂâĂăÎîȘșȚț”„’‘]\d|[\\{}]|\$[$&`']/u;
+
+// Values may hold commas and colons, but no braces.
+const META_ENTRY = /(\w+)\s*:\s*\{([^{}]*)\}/;
+const TITLE_WITH_META = new RegExp(
+  `^[^{}]*\\{\\s*(${META_ENTRY.source}(?:\\s*,\\s*${META_ENTRY.source})*)\\s*\\}$`,
+);
 
 export type SongBundle = {
   version: typeof BUNDLE_VERSION;
@@ -109,6 +115,31 @@ const getContentProblems = (song: SongFile) => {
   ];
 };
 
+/**
+ * `getCommittedMeta` drops braces and keeps the last of repeated keys, so it
+ * also reads an ID or hash from a damaged title. Such a title is rejected.
+ */
+const getMetaFormatProblems = (content: string) => {
+  const [, title = EMPTY_STRING] = getSongInSectionTuples(content);
+  const [, entries = EMPTY_STRING] = title.match(TITLE_WITH_META) ?? [];
+  const writtenMeta = Array.from(
+    entries.matchAll(new RegExp(META_ENTRY, 'g')),
+    ([, key, value]) => ({ key, value: value.trim() }),
+  );
+  const parsedMeta = getCommittedMeta(content);
+
+  return [SongMeta.ID, SongMeta.CONTENT_HASH]
+    .filter((metaKey) => {
+      const values = writtenMeta.filter(({ key }) => key === metaKey);
+
+      return values.length !== 1 || values[0].value !== parsedMeta[metaKey];
+    })
+    .map(
+      (metaKey) =>
+        `the metadata must be \`key: {value}\` pairs in one pair of braces, with exactly one \`${metaKey}\`.`,
+    );
+};
+
 const getProblemsOfSong = (song: SongFile) => {
   const { content, fileName } = song;
   const meta = getCommittedMeta(content);
@@ -121,6 +152,7 @@ const getProblemsOfSong = (song: SongFile) => {
       : [
           `the file name must be a visible .txt name of up to ${MAX_FILE_NAME_BYTES} bytes, without \`/\`, \`\\\`, \`:\` or control characters.`,
         ]),
+    ...getMetaFormatProblems(content),
     ...(hasId(meta) && !SONG_ID.test(meta[SongMeta.ID])
       ? ['the `id` is not a short UUID of 22 Base58 characters.']
       : []),

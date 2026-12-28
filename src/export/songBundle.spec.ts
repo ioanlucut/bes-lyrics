@@ -182,6 +182,75 @@ describe('songBundle', () => {
       ]);
     });
 
+    const HASH = SONG.content.match(/contentHash: \{(\w+)}/)?.[1] as string;
+
+    // Reading these like any other metadata gives the right ID and hash.
+    it.each([
+      [
+        'id',
+        'fragments',
+        `id: {${FIRST_ID.slice(0, 5)}}{${FIRST_ID.slice(5)}}`,
+      ],
+      ['id', 'no braces', `id: ${FIRST_ID}`],
+      ['id', 'two pairs of braces', `id: {{${FIRST_ID}}}`],
+      ['id', 'the same value twice', `id: {${FIRST_ID}}, id: {${FIRST_ID}}`],
+      ['id', 'an earlier value', `id: {${SECOND_ID}}, id: {${FIRST_ID}}`],
+      ['id', 'an earlier broken value', `id: {bad, id: {${FIRST_ID}}`],
+      ['id', 'an earlier value without braces', `id: bad, id: {${FIRST_ID}}`],
+      ['id', 'its value inside another field', `tags: {a, id: ${FIRST_ID}}`],
+      [
+        'contentHash',
+        'fragments',
+        `contentHash: {${HASH.slice(0, 2)}}{${HASH.slice(2)}}`,
+      ],
+      ['contentHash', 'no braces', `contentHash: ${HASH}`],
+      [
+        'contentHash',
+        'the same value twice',
+        `contentHash: {${HASH}}, contentHash: {${HASH}}`,
+      ],
+      [
+        'contentHash',
+        'an earlier broken value',
+        `contentHash: {}bad, contentHash: {${HASH}}`,
+      ],
+    ])('rejects an `%s` with %s', (key, _, entry) => {
+      expect(
+        getSongBundleProblems([
+          withContent(new RegExp(`\\b${key}: \\{\\w+}`), entry),
+        ]),
+      ).toContain(
+        `Lantern.txt: the metadata must be \`key: {value}\` pairs in one pair of braces, with exactly one \`${key}\`.`,
+      );
+    });
+
+    it.each([
+      ['an empty file', ''],
+      ['a title without content', '[title]'],
+    ])('rejects %s', (_, content) => {
+      const problems = getSongBundleProblems([{ ...SONG, content }]);
+
+      expect(problems.join('\n')).toContain('with exactly one `id`.');
+      expect(problems.join('\n')).toContain('with exactly one `contentHash`.');
+    });
+
+    it('accepts punctuation in the title and in other metadata', () => {
+      const song = withContent(
+        /alternative: \{\*}(.*)tags: \{\*}/,
+        'alternative: {One, two: three (4)!}$1tags: {a; b, c - id}',
+      );
+
+      expect(getSongBundleProblems([song])).toEqual([]);
+      expect(createSongBundle([song]).songs[0]).toMatchObject({
+        contentHash: HASH,
+        id: FIRST_ID,
+        title: 'Lantern',
+      });
+      expect(
+        getSongBundleProblems([createSong({ title: 'Lantern, one: (two)!' })]),
+      ).toEqual([]);
+    });
+
     it('rejects an ID used by two songs', () => {
       expect(
         getSongBundleProblems([SONG, createSong({ fileName: 'Other.txt' })]),
