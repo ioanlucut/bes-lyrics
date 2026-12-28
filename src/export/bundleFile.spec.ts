@@ -301,6 +301,14 @@ describe('bundleFile', () => {
       expect(status).toBe(0);
     });
 
+    it('rejects an --output that ends like a folder and writes nothing', () => {
+      const { status, output } = runExport(['--output', `${outputPath}/`]);
+
+      expect(status).toBe(1);
+      expect(output).toContain('--output must name a file, not a folder.');
+      expect(getOutputFiles()).toEqual([]);
+    });
+
     it('rejects a repeated --output and writes neither file', () => {
       const { status, output } = runExport([
         '--output',

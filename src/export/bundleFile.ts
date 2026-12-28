@@ -16,6 +16,11 @@ export const resolveNewOutputPath = (
     throw new Error('Pass --output with an absolute path.');
   }
 
+  // `path.basename` would drop the separator and name a file after all.
+  if (outputPath.endsWith(path.sep)) {
+    throw new Error('--output must name a file, not a folder.');
+  }
+
   const outputDir = path.dirname(outputPath);
 
   if (!fs.statSync(outputDir, { throwIfNoEntry: false })?.isDirectory()) {

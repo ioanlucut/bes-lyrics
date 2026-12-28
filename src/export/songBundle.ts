@@ -124,7 +124,7 @@ const getMetaFormatProblems = (content: string) => {
   const [, entries = EMPTY_STRING] = title.match(TITLE_WITH_META) ?? [];
   const writtenMeta = Array.from(
     entries.matchAll(new RegExp(META_ENTRY, 'g')),
-    ([, key, value]) => ({ key, value: value.trim() }),
+    ([, key, value]) => ({ key, value }),
   );
   const parsedMeta = getCommittedMeta(content);
 

@@ -191,6 +191,8 @@ describe('songBundle', () => {
         'fragments',
         `id: {${FIRST_ID.slice(0, 5)}}{${FIRST_ID.slice(5)}}`,
       ],
+      ['id', 'a space before its value', `id: { ${FIRST_ID}}`],
+      ['id', 'a space after its value', `id: {${FIRST_ID} }`],
       ['id', 'no braces', `id: ${FIRST_ID}`],
       ['id', 'two pairs of braces', `id: {{${FIRST_ID}}}`],
       ['id', 'the same value twice', `id: {${FIRST_ID}}, id: {${FIRST_ID}}`],
@@ -203,6 +205,8 @@ describe('songBundle', () => {
         'fragments',
         `contentHash: {${HASH.slice(0, 2)}}{${HASH.slice(2)}}`,
       ],
+      ['contentHash', 'a space before its value', `contentHash: { ${HASH}}`],
+      ['contentHash', 'a space after its value', `contentHash: {${HASH} }`],
       ['contentHash', 'no braces', `contentHash: ${HASH}`],
       [
         'contentHash',
