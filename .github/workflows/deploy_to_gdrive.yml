@@ -35,6 +35,7 @@ jobs:
           token: ${{ secrets.PAT_BES_PROJECTS }}
           persist-credentials: false
           repository: ioanlucut/bes-propres7-migrator
+          ref: ebe53cf9df08ae9d1b7fb285724a6becbf456340
           path: bes-propres7-migrator
 
       - name: Use Node.js 24.x

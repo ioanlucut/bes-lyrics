@@ -1,0 +1,54 @@
+name: 'ProPresenter Preview'
+
+# Advisory: converts every song as the deploy does and checks the result. It is
+# separate from `ci.yml`, so a failure stops neither `Build` nor the metadata
+# bot. Do not make it a required check.
+on: [ pull_request ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: propresenter-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ProPresenterPreview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Checks out the pull request merged into its base.
+      - name: Checkout bes-lyrics repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: bes-lyrics
+          persist-credentials: false
+
+      # Keep `ref` the same as in `deploy_to_gdrive.yml`; a test compares them.
+      - name: Checkout bes-migrator repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: ioanlucut/bes-propres7-migrator
+          ref: ebe53cf9df08ae9d1b7fb285724a6becbf456340
+          path: bes-propres7-migrator
+
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.x
+
+      - name: Install bes-lyrics dependencies
+        working-directory: bes-lyrics
+        run: npm ci
+
+      - name: Install bes-migrator dependencies
+        working-directory: bes-propres7-migrator
+        run: npm ci
+
+      - name: Convert every song and check the result
+        working-directory: bes-lyrics
+        run: npm run verify:propresenter
+        env:
+          CI: true
+          FORCE_COLOR: 2

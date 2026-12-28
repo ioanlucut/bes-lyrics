@@ -8,6 +8,7 @@ export * from './core.js';
 export * from './groupVersionDefaults.js';
 export * from './leadsheetSyncValidator.js';
 export * as lyricsFileNameReprocessor from './lyricsFileNameReprocessor.js';
+export * from './proPresenterPreview.js';
 export * from './songDirs.js';
 export * from './songParser.js';
 export * from './songPrinter.js';
