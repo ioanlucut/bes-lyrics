@@ -14,7 +14,7 @@
     "lodash-es": "^4.17.21",
     "nspell": "^2.1.5",
     "p-map": "^4.0.0",
-    "short-uuid": "^6.0.3"
+    "short-uuid": "^7.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
